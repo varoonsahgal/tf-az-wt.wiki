@@ -1,4 +1,4 @@
-<html><head></head><body><p>Great question — the difference between an <strong>Azure subscription</strong> and an <strong>Azure tenant</strong> is foundational in understanding how Azure organizes access, billing, and identity.</p>
+<html><head></head><body>
 <hr>
 <h2>🏢 <strong>Azure Tenant</strong> (Azure AD Tenant)</h2>
 <h3>Think: <strong>Identity + Directory</strong></h3>
