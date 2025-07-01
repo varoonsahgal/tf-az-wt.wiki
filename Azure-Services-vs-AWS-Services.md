@@ -21,4 +21,4 @@ DevOps | Azure DevOps, GitHub Actions | AWS CodePipeline/CodeBuild
 
 
 <hr>
-<p>Would you like a diagram showing how AAD and RBAC connect, or a walkthrough of how you'd assign a role to a user in Azure?</p></body></html>
+</body></html>
