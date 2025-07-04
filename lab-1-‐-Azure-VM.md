@@ -14,7 +14,7 @@ In this lab, you will create a Virtual Machine (VM) in Microsoft Azure, install 
 
 ---
 
-## Estimated Time: 45-60 minutes
+## Estimated Time: 15-20 minutes
 
 ---
 
@@ -26,6 +26,10 @@ In this lab, you will create a Virtual Machine (VM) in Microsoft Azure, install 
 ---
 
 ## Step 2: Create a Resource Group (Unique Name)
+
+Every Azure Virtual Machine (VM) must belong to a Resource Group.
+
+Without a resource group, Azure has no way to organize or control the VM and its associated resources (disks, NICs, public IP, NSG, etc.).
 
 1. In the search bar, type **Resource Groups** and select it.
 2. Click **+ Create**.
