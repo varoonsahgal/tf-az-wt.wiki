@@ -1,4 +1,4 @@
-<html><head></head><body><p>Correct — <strong>Azure does <em>not</em></strong> display the selected region in the top right of the portal like AWS does.</p>
+<html><head></head><body><p><strong>Azure does <em>not</em></strong> display the selected region in the top right of the portal like AWS does.</p>
 <h3>Key differences:</h3>
 
 Feature | AWS Console | Azure Portal
