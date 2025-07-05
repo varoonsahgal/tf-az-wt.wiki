@@ -29,3 +29,44 @@ Subscription | Linked to a tenant. Users from the tenant can be assigned roles (
 
 
 <hr></body></html>
+
+
+
+<html><head></head><body><p>The <strong>"Default Directory"</strong> you see in Azure is your <strong>Microsoft Entra ID tenant</strong> (formerly called Azure Active Directory tenant).</p>
+<hr>
+<h2>✅ Here's the Breakdown:</h2>
+
+Term | What It Means
+-- | --
+Tenant | The identity boundary in Azure (holds users, groups, apps). It's tied to a unique domain like yourorg.onmicrosoft.com.
+Directory | Same as a tenant. In the UI, "directory" = Entra ID tenant.
+Default Directory | This is the initial tenant created for your account when you first signed up for Azure or Microsoft services.
+
+
+<p>So if you see:</p>
+<pre><code>User: you@example.com
+Directory: Default Directory (xxxxxx.onmicrosoft.com)
+</code></pre>
+<p>You're looking at the tenant your user belongs to.</p>
+<hr>
+<h2>🧠 Quick Clarifications:</h2>
+<ul>
+<li>
+<p>Every <strong>Azure subscription is tied to exactly one directory (tenant)</strong>.</p>
+</li>
+<li>
+<p>A <strong>user account can exist in multiple directories</strong> (e.g., as a guest in another org).</p>
+</li>
+<li>
+<p>You can <strong>switch directories</strong> from the top-right corner of the Azure portal.</p>
+</li>
+</ul>
+<hr>
+
+</li>
+<li>
+<p>Then assign appropriate <strong>RBAC roles</strong>.</p>
+</li>
+</ul>
+<hr>
+</body></html>
