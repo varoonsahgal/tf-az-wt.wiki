@@ -1,24 +1,3 @@
-<html><head></head><body>
-<hr>
-<h3>💳 <strong>Does Azure DevOps have its own billing system?</strong></h3>
-<blockquote>
-<p>✅ <strong>Yes</strong>, Azure DevOps has a <strong>separate billing area</strong> from standard Azure resource billing — but it’s still <strong>managed through the Azure Portal</strong>.</p>
-</blockquote>
-<hr>
-<h3>🔍 How Billing for Azure DevOps Works:</h3>
-
-Area | Description
--- | --
-Azure DevOps Services | Billing is based on users and usage (e.g., paid users, parallel jobs, artifacts, pipelines).
-Billing managed in Azure | You link your Azure DevOps organization to an Azure subscription, but DevOps billing is separate from resource billing like VMs or Storage.
-Free tier available | 5 free Basic users, 1 free Microsoft-hosted CI/CD job, and some free artifact storage.
-You can pay for: | Extra users (Basic, Basic + Test Plans), additional pipelines (parallel jobs), extra artifact storage, etc.
-
-
-<hr>
-<p>Let me know if you want a screenshot walkthrough or setup guide for linking DevOps to a billing subscription!</p></body></html>Great question — here's the full answer:
-
----
 
 ### 💳 **Does Azure DevOps have its own billing system?**
 
