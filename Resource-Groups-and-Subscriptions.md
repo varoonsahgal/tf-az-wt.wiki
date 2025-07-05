@@ -42,6 +42,8 @@ Resource | Actual services like VM, storage, etc.
 
 <hr>
 
+<h2>RGs can NOT be NESTED</h2>
+
 <p>Note that resource groups can NOT be nested - ie you can not have one resource group under another</p>
 
 
