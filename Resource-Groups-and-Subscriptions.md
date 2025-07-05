@@ -41,4 +41,9 @@ Resource | Actual services like VM, storage, etc.
 
 
 <hr>
+
+<p>Note that resource groups can NOT be nested - ie you can not have one resource group under another</p>
+
+
+
 </body></html>
