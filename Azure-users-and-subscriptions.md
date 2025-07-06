@@ -64,9 +64,64 @@ Directory: Default Directory (xxxxxx.onmicrosoft.com)
 <hr>
 
 </li>
-<li>
-<p>Then assign appropriate <strong>RBAC roles</strong>.</p>
-</li>
+
 </ul>
 <hr>
 </body></html>
+
+
+
+**Users can be associated with a subscription in Azure**, but it's not quite as direct as "a user belongs to a subscription."
+
+Let me explain clearly:
+
+---
+
+### 🔑 Key Relationships in Azure:
+
+* **Users** belong to an **Azure Active Directory (Azure AD)** **tenant** (now under Microsoft Entra).
+* **Subscriptions** are also associated with an **Azure AD tenant**.
+* Users gain access to a subscription **via role assignments (RBAC)** within that tenant.
+
+---
+
+### ✅ So to access a subscription, a user must:
+
+1. **Exist in the same Azure AD tenant** as the subscription (as a member or guest).
+2. **Be assigned a role** (e.g., Reader, Contributor, Owner) **on the subscription or its resources**.
+
+---
+
+### 🔄 One User, Many Subscriptions
+
+A single user **can access multiple subscriptions**, if:
+
+* Those subscriptions are associated with the same Azure AD tenant, or
+* The user is a **guest** in multiple tenants (cross-tenant access)
+
+---
+
+### 🧠 Analogy:
+
+Think of it like this:
+
+* The **tenant** is the company.
+* The **user** is an employee or contractor.
+* The **subscription** is a department's budget for using Azure.
+* The **RBAC role assignment** is their permission to spend from that budget.
+
+---
+
+### 🔍 To View User Access:
+
+You can check which subscriptions a user can access by:
+
+```bash
+az account list --output table
+```
+
+or from the Azure Portal by switching directories and viewing “Subscriptions.”
+
+---
+
+
