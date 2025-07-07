@@ -146,7 +146,7 @@ Without a resource group, Azure has no way to organize or control the VM and its
 
 ---
 
-## Step 10: Clean Up (Optional but Recommended)
+## Step 10: Clean Up
 
 1. Go to **Resource Groups**.
 2. Find and select your group (e.g., `StudentLabRG-John`).
