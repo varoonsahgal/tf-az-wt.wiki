@@ -4,6 +4,8 @@
 
 In this lab, you will create a Virtual Machine (VM) in Microsoft Azure, install a web server, and publish a simple web page accessible over the Internet—using **Azure Bastion** for secure access and unique resource names to avoid conflicts in a multi-student environment.
 
+This lab serves as a good precursor to the Terraform workshop that we will get into shortly.
+
 ---
 
 ## Prerequisites:
