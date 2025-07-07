@@ -174,4 +174,4 @@ Without a resource group, Azure has no way to organize or control the VM and its
 
 ---
 
-👉 For an advanced challenge: Try automating this using Azure CLI or ARM templates!
+Now let's discuss - what may be some disadvantages to creating resources in the portal directly?
