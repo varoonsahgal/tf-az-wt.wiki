@@ -1,4 +1,4 @@
-# Lab 1: Deploy Your First Web Server on Azure VM (Classroom Edition)
+# Lab 1: Deploy Your First Web Server on Azure VM 
 
 ## Objective:
 
