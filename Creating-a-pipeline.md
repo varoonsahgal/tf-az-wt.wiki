@@ -64,5 +64,20 @@ The war file is created in this directory by Azure, where "s" stands for source 
 <img width="981" alt="Screenshot 2025-07-08 at 7 10 28 AM" src="https://github.com/user-attachments/assets/31704034-2ef2-45e9-ac66-4ecd8d21417a" />
 
 
+Now that we have a WAR file we just want to put into a Tomcat WEB Server so that we can show off our beautiful hello world application.  But to do that we must take the WAR file which is currently just built on an Azure build machine, and move it into the portal so that we can then deploy it 
+
+
+Right now we only have 0 artifacts showing up in our pipeline: 
+<img width="938" alt="Screenshot 2025-07-08 at 7 15 11 AM" src="https://github.com/user-attachments/assets/3755aadb-ad52-408a-afd2-0f36bae44882" />
+
+We have to edit our pipeline to do this, so go to Pipelines on the left hand menu, select your pipeline, then you should see an edit button on the top right, go ahead and click on it:
+
+
+<img width="1235" alt="Screenshot 2025-07-08 at 7 19 23 AM" src="https://github.com/user-attachments/assets/e7cff4dc-7aeb-4e35-809a-2156aa0db9af" />
+
+then you should see your yaml file.  Then, in the right where it says tasks search for copy and select "Copy files"
+
+
+<img width="1251" alt="Screenshot 2025-07-08 at 7 23 10 AM" src="https://github.com/user-attachments/assets/d6b0e2c7-64dd-4ec8-a89c-fa69cab388a9" />
 
 
