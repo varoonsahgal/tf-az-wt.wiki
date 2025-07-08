@@ -23,3 +23,36 @@ Then you will see this page with some yaml:
 Above, Pool represents the Operating System that will be used on a machine that Azure sets up for you.  Why does Azure set up a machine for you?  To run the build in the cloud - this way you do not have to run the build locally
 
 Why does it say `goals: 'package'`? basically this is a Maven "thing" that creates the build artifact for you - the WAR file in this case.  This basically creates the same artifact as `mvn clean install`.
+
+Go ahead and click on Save on the top right, by clicking on the down arrow:
+
+
+<img width="952" alt="Screenshot 2025-07-08 at 6 55 41 AM" src="https://github.com/user-attachments/assets/0f04a9e6-187b-4660-8443-9aa9e853ebe2" />
+
+
+<img width="541" alt="Screenshot 2025-07-08 at 6 56 06 AM" src="https://github.com/user-attachments/assets/13e1cd15-011f-45db-9eb2-6819bfd07932" />
+
+The yaml file that you see above will get added to your Git repository onto your main branch, which you can check by going to the repository and refreshing.
+
+Remember: the yaml file is KEY! it is what Azure looks at to figure out how to build your code and bundle/package it into a BUILD ARTIFACT.
+
+Next, select Run pipeline:
+
+<img width="993" alt="Screenshot 2025-07-08 at 6 59 05 AM" src="https://github.com/user-attachments/assets/59c3a033-c99b-4d54-8050-c97aa0cbb5dc" />
+
+And just go with the defaults:
+<img width="507" alt="Screenshot 2025-07-08 at 7 00 10 AM" src="https://github.com/user-attachments/assets/5b77c3eb-a0a1-43cd-a5de-d10e3209a112" />
+
+Click on Job at the bottom:
+
+<img width="936" alt="Screenshot 2025-07-08 at 7 01 26 AM" src="https://github.com/user-attachments/assets/bbca7894-fd5c-4249-9731-1a5e2c7d07ec" />
+
+This will show you the details of the build that Azure ran on your behalf:
+
+<img width="955" alt="Screenshot 2025-07-08 at 7 02 00 AM" src="https://github.com/user-attachments/assets/8bc6cc43-57f1-4486-a011-a2d03f618348" />
+
+You should see after 1 minute or so (maybe earlier) that the job finishes.  The checkout step is where it clones your git repo to a build machine.  mvn step is where it runs the actual build for Maven on that same build machine:
+
+<img width="898" alt="Screenshot 2025-07-08 at 7 04 37 AM" src="https://github.com/user-attachments/assets/5ffb8af4-78c1-462f-8cc7-daa56cdc08f9" />
+
+
