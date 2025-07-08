@@ -1,16 +1,4 @@
-<html><head></head><body><p>Here's a clear comparison of the <strong>Azure DevOps website</strong> vs the <strong>Azure Portal</strong>, tailored for someone learning both:</p>
-<hr>
-<h3>🔵 <strong>Azure Portal</strong> (<a href="https://portal.azure.com/">https://portal.azure.com</a>)</h3>
-<p>This is the <strong>main control plane</strong> for managing Azure cloud infrastructure.</p>
-
-Feature | Description
--- | --
-🔧 Purpose | Used to create, configure, monitor, and manage Azure resources like VMs, storage accounts, networking, databases, etc.
-🌎 Scope | Think of it as the place where infrastructure lives – your compute, networks, and security settings.
-👤 Access Control | Controlled through Azure Active Directory, using roles like Owner, Contributor, Reader on subscriptions and resource groups.
-🧱 UI | Icon-based dashboard with blades and wizards for each service.
-📂 Examples | Creating resource groups, deploying a VM, setting up monitoring alerts, configuring cost analysis.
-💳 Billing | Azure subscriptions, costs, quotas, and usage are all managed here.
+<html><head></head><body><p>Here's a clear comparison of the <strong>Azure DevOps website</strong> vs the <strong>Azure Portal</strong>:</p>
 
 
 
