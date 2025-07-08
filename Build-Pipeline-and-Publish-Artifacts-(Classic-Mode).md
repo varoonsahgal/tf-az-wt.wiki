@@ -16,6 +16,8 @@ Create a simple build pipeline in Azure DevOps Classic UI that:
 ### 0. **Read here for diff between Azure DevOps and Azure Portal:**
 https://github.com/varoonsahgal/tf-az-wt/wiki/Azure-DevOps-vs-Azure-Portal
 
+Read here on how to setup billing for your pipeline:
+https://github.com/varoonsahgal/tf-az-wt/wiki/Azure-DevOps-Pipelines-Billing-Setup
 
 
 ### 1. **Azure DevOps Account Setup**
@@ -124,23 +126,25 @@ An agent is a worker machine (like a VM) that carries out the instructions defin
 * Command: `custom`
 * Custom command: `run build`
 
-> ⚠️ If using a repo without a build step, skip this task or use `run lint` or similar.
+<img width="1014" alt="Screenshot 2025-07-07 at 7 57 35 PM" src="https://github.com/user-attachments/assets/dfd47ab7-02d2-4305-9d86-38433a3e89e8" />
 
 ---
 
 ### **Step 5: Publish Artifacts**
 
-1. Add task: **Publish Build Artifacts**
+1. Add task (click on the "+" on Agent job): **Publish Build Artifacts**
 2. Display name: `Publish drop`
 3. Path to publish: `$(Build.ArtifactStagingDirectory)`
 4. Artifact name: `drop`
 5. Publish location: **Azure Pipelines**
 
+<img width="917" alt="Screenshot 2025-07-07 at 7 59 47 PM" src="https://github.com/user-attachments/assets/62e4dc06-f1b5-445f-827d-8dc729cc752a" />
+
 ---
 
 ### **Step 6: Save and Run**
 
-1. Click **Save & Queue > Save & Run**
+1. Click **Save & Queue > leave all the defaults alone in popup- then click Save & Run**
 2. Click **Run** again to start the pipeline
 
 ---
