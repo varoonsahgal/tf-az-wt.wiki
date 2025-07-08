@@ -111,3 +111,14 @@ Click on the job:
 
 <img width="981" alt="Screenshot 2025-07-08 at 7 43 33 AM" src="https://github.com/user-attachments/assets/ed28c6f8-f622-450a-87ff-173d9f173759" />
 
+After it runs you should see 1 published under related, which means that the build artifact was created with success!  So we have extracted the artifact from the Ubuntu build machine and brought it into our Azure pipelines:
+
+<img width="1031" alt="Screenshot 2025-07-08 at 7 50 41 AM" src="https://github.com/user-attachments/assets/09330a2c-ed5c-4d90-85ca-af5b51a9b3bf" />
+
+Click on 1 published and you will see this:
+
+<img width="1251" alt="Screenshot 2025-07-08 at 7 52 54 AM" src="https://github.com/user-attachments/assets/c66a0368-06bf-4318-ad25-be251641931b" />
+
+
+
+
