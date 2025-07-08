@@ -75,12 +75,12 @@ Students can use this public Node.js repo:
 ### **Step 1: Connect GitHub Repo**
 
 1. In Azure DevOps, go to your project.
-2. Click on **Pipelines > Builds**.
-3. Click **“New Pipeline”**.
+2. Click on **Pipelines**.
+3. Click on the **“Create Pipeline”** button.
 4. Choose **“Use the classic editor”** (link at the bottom).
 5. Choose **GitHub** as the source.
-6. Authenticate GitHub if prompted.
-7. Select your forked repo and click **Continue**.
+6. Click Authorize using OAuth.
+7. Select your forked repo (pipelines-javascript in this case) and click **Continue**.
 
 ---
 
@@ -90,6 +90,7 @@ Students can use this public Node.js repo:
 
    * Choose **Empty Job**
    * Click **Apply**
+<img width="1040" alt="Screenshot 2025-07-07 at 7 37 50 PM" src="https://github.com/user-attachments/assets/d7df7790-8a67-4ded-a707-896cb34a5340" />
 
 ---
 
@@ -100,6 +101,8 @@ Students can use this public Node.js repo:
    * Rename the pipeline to `BuildAndPublish`
    * Choose **Agent pool** as `Azure Pipelines`
    * Agent specification: leave as **windows-latest**
+
+An agent is a worker machine (like a VM) that carries out the instructions defined in your CI/CD pipeline.
 
 ---
 
