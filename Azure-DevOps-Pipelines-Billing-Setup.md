@@ -9,7 +9,7 @@ Step-by-Step: Set Up Billing for Azure DevOps Pipelines
 4. Click **Set up billing**
 
    * Sign in with your Azure account
-   * Choose the Azure **subscription** you want to use
+   * Choose the Azure **subscription** you want to use - Datacouch in our case (not datacouch 2)
    * Confirm the connection
 
 ---
