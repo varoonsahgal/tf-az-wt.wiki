@@ -16,9 +16,15 @@ Step-by-Step: Set Up Billing for Azure DevOps Pipelines
 
 ### 💸 Step 2: Purchase Microsoft-Hosted Parallel Jobs
 
-1. Go to **Organization Settings > Parallel jobs**
+1. Go to **Organization Settings -> Parallel jobs ->  Private projects -> Microsoft Hosted-> Change **. Be sure to go to PRIVATE projects!
+
+<img width="848" alt="Screenshot 2025-07-07 at 8 23 21 PM" src="https://github.com/user-attachments/assets/e21089f4-8d05-4e6b-8d7b-f46b24d2910c" />
+
+
 2. Under **Microsoft-hosted**, click **Buy parallel jobs**
-3. Choose how many concurrent jobs you want (e.g., 1 = \~\$40/month)
+3. In the new page, under MS Hosted Paid parallel jobs choose ONLY 1 - please do NOT choose anything higher - it would be very expensive for us!! (e.g., 1 = \~\$40/month)
+
+<img width="946" alt="Screenshot 2025-07-07 at 8 28 01 PM" src="https://github.com/user-attachments/assets/ed537a0a-96d4-4fbd-9a83-8ba4002b8980" />
 
 ---
 
