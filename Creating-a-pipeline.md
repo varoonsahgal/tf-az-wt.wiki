@@ -80,9 +80,18 @@ then you should see your yaml file.  Then, in the right where it says tasks sear
 
 <img width="1251" alt="Screenshot 2025-07-08 at 7 23 10 AM" src="https://github.com/user-attachments/assets/d6b0e2c7-64dd-4ec8-a89c-fa69cab388a9" />
 
-For target folder select put in $(build.artifactstagingdirectory) and for contents put it **/.war:
+For target folder select put in $(build.artifactstagingdirectory) and for contents put it **/.war, you can leave source folder blank because it will just find the WAR file in any child folder and then copy it:
 
 <img width="983" alt="Screenshot 2025-07-08 at 7 28 53 AM" src="https://github.com/user-attachments/assets/38e654c4-7757-4734-9b0b-1c807e7eea9d" />
+
+Then, put your cursor at the last line in the YAML file and click add:
+
+<img width="954" alt="Screenshot 2025-07-08 at 7 33 57 AM" src="https://github.com/user-attachments/assets/5eef721b-94ad-4c4a-9e55-9f155ed07101" />
+
+Result should look like this:
+
+<img width="612" alt="Screenshot 2025-07-08 at 7 34 15 AM" src="https://github.com/user-attachments/assets/e60a60f3-4ccc-4434-9f32-4eaf2628781f" />
+
 
 
 
