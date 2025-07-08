@@ -1,4 +1,4 @@
-<html><head></head><body><p>Absolutely — here's a clear comparison of the <strong>Azure DevOps website</strong> vs the <strong>Azure Portal</strong>, tailored for someone learning both:</p>
+<html><head></head><body><p>Here's a clear comparison of the <strong>Azure DevOps website</strong> vs the <strong>Azure Portal</strong>, tailored for someone learning both:</p>
 <hr>
 <h3>🔵 <strong>Azure Portal</strong> (<a href="https://portal.azure.com/">https://portal.azure.com</a>)</h3>
 <p>This is the <strong>main control plane</strong> for managing Azure cloud infrastructure.</p>
@@ -13,8 +13,6 @@ Feature | Description
 💳 Billing | Azure subscriptions, costs, quotas, and usage are all managed here.
 
 
-<hr>
-<p>Let me know if you'd like a diagram to visualize how they connect!</p></body></html>Absolutely — here's a clear comparison of the **Azure DevOps website** vs the **Azure Portal**, tailored for someone learning both:
 
 ---
 
@@ -78,4 +76,3 @@ This is a **separate platform** for managing the **DevOps lifecycle** — code, 
 
 ---
 
-Let me know if you'd like a diagram to visualize how they connect!
