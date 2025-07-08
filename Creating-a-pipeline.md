@@ -21,3 +21,5 @@ Then you will see this page with some yaml:
 
 
 Above, Pool represents the Operating System that will be used on a machine that Azure sets up for you.  Why does Azure set up a machine for you?  To run the build in the cloud - this way you do not have to run the build locally
+
+Why does it say `goals: 'package'`? basically this is a Maven "thing" that creates the build artifact for you - the WAR file in this case.  This basically creates the same artifact as `mvn clean install`.
