@@ -123,7 +123,7 @@ Also you can see a couple of tests ran as well:
 
 <img width="1044" alt="Screenshot 2025-07-08 at 7 54 35 AM" src="https://github.com/user-attachments/assets/314b6af1-3a8e-43d3-a5a0-8a8b6b1626e5" />
 
-Note that Continuous Integration is actually built into this project - wherein it will automatically run the pipeline whenever any code is changed!
+Note that Continuous Integration is actually built into this project - wherein it will automatically run the pipeline whenever any code is changed!  This is because of the trigger section in the yaml file.
 
 
 
