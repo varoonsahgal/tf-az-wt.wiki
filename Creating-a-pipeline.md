@@ -75,9 +75,14 @@ We have to edit our pipeline to do this, so go to Pipelines on the left hand men
 
 <img width="1235" alt="Screenshot 2025-07-08 at 7 19 23 AM" src="https://github.com/user-attachments/assets/e7cff4dc-7aeb-4e35-809a-2156aa0db9af" />
 
-then you should see your yaml file.  Then, in the right where it says tasks search for copy and select "Copy files"
+then you should see your yaml file.  Then, in the right where it says tasks search for copy and select "Copy files" - the 2nd option:
 
 
 <img width="1251" alt="Screenshot 2025-07-08 at 7 23 10 AM" src="https://github.com/user-attachments/assets/d6b0e2c7-64dd-4ec8-a89c-fa69cab388a9" />
+
+For target folder select put in $(build.artifactstagingdirectory) and for contents put it **/.war:
+
+<img width="983" alt="Screenshot 2025-07-08 at 7 28 53 AM" src="https://github.com/user-attachments/assets/38e654c4-7757-4734-9b0b-1c807e7eea9d" />
+
 
 
