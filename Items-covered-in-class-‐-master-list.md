@@ -4,6 +4,8 @@ Azure VM deployment: https://github.com/varoonsahgal/tf-az-wt/wiki/lab-1-%E2%80%
 
 Terraform Workshop: https://github.com/varoonsahgal/tf-azure-workshop
 
+Build pipeline - Azure Devops: https://github.com/varoonsahgal/tf-az-wt/wiki/Creating-a-build-pipeline
+
 
 
 
