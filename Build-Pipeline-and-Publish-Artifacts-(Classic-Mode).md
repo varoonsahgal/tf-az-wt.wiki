@@ -26,7 +26,11 @@ If you don’t already have an Azure DevOps account:
 2. Sign in with your Microsoft account (or create one)
 3. When prompted, create a new **Azure DevOps Organization**
 
-   * Use a unique name like: `yourname-devops-org`
+   * Use a unique name like: `yourname-devops-org`:
+
+
+<img width="581" alt="Screenshot 2025-07-07 at 7 04 46 PM" src="https://github.com/user-attachments/assets/ca6705eb-8443-4f49-bbb2-419c4cc0b8fb" />
+
 
 ### 2. **Create a New Azure DevOps Project**
 
