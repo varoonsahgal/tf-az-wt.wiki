@@ -1,0 +1,157 @@
+
+## 💻 **Lab: Create a Build Pipeline and Publish Artifacts (Classic Mode)**
+
+### 🎯 **Objective**
+
+Create a simple build pipeline in Azure DevOps Classic UI that:
+
+* Clones a GitHub repo
+* Builds a basic Node.js app (or any sample)
+* Publishes build artifacts
+
+---
+
+## 🧰 **Prerequisites**
+
+### 1. **Azure DevOps Account Setup**
+
+If you don’t already have an Azure DevOps account:
+
+1. Go to: [https://dev.azure.com/](https://dev.azure.com)
+2. Sign in with your Microsoft account (or create one)
+3. When prompted, create a new **Azure DevOps Organization**
+
+   * Use a unique name like: `yourname-devops-org`
+
+### 2. **Create a New Azure DevOps Project**
+
+1. Inside your DevOps Organization, click **New Project**
+2. Name the project: `PipelineDemo`
+3. Set **Visibility** to *Private*
+4. Click **Create**
+
+### 3. **Enable Classic Editor (if hidden)**
+
+Sometimes, the Classic Editor may not be visible by default. To enable it:
+
+1. Go to **Project Settings** (lower left in your project)
+2. Click **Preview Features** (under "General")
+3. Switch from "For this user" to "For this project"
+4. Find and **disable** the feature:
+
+   * “New build editor” or anything related to “YAML-only experience”
+
+Then go back to **Pipelines > Builds**, and you’ll see **“Use the classic editor”** as a link during pipeline creation.
+
+---
+
+## 🌐 **Sample GitHub Repo**
+
+Students can use this public Node.js repo:
+👉 [https://github.com/MicrosoftDocs/pipelines-javascript](https://github.com/MicrosoftDocs/pipelines-javascript)
+
+*Fork this to your GitHub account before using it in the pipeline.*
+
+---
+
+## 🚶‍♂️ **Steps**
+
+### **Step 1: Connect GitHub Repo**
+
+1. In Azure DevOps, go to your project.
+2. Click on **Pipelines > Builds**.
+3. Click **“New Pipeline”**.
+4. Choose **“Use the classic editor”** (link at the bottom).
+5. Choose **GitHub** as the source.
+6. Authenticate GitHub if prompted.
+7. Select your forked repo and click **Continue**.
+
+---
+
+### **Step 2: Select a Template**
+
+1. On the "Select a template" screen:
+
+   * Choose **Empty Job**
+   * Click **Apply**
+
+---
+
+### **Step 3: Configure Agent**
+
+1. In the Pipeline tab:
+
+   * Rename the pipeline to `BuildAndPublish`
+   * Choose **Agent pool** as `Azure Pipelines`
+   * Agent specification: leave as **windows-latest**
+
+---
+
+### **Step 4: Add Build Tasks**
+
+1. Click on **+** next to **Agent Job 1** to add a task.
+
+#### 4.1 Add “npm install”
+
+* Search: `npm`
+* Add **npm** task
+* Display name: `Install Dependencies`
+* Command: `install`
+
+#### 4.2 Add “npm run build”
+
+* Add another **npm** task
+* Display name: `Build App`
+* Command: `custom`
+* Custom command: `run build`
+
+> ⚠️ If using a repo without a build step, skip this task or use `run lint` or similar.
+
+---
+
+### **Step 5: Publish Artifacts**
+
+1. Add task: **Publish Build Artifacts**
+2. Display name: `Publish drop`
+3. Path to publish: `$(Build.ArtifactStagingDirectory)`
+4. Artifact name: `drop`
+5. Publish location: **Azure Pipelines**
+
+---
+
+### **Step 6: Save and Run**
+
+1. Click **Save & Queue > Save & Run**
+2. Click **Run** again to start the pipeline
+
+---
+
+## ✅ **What to Verify**
+
+* Each step shows success in the log
+* Under **Pipelines > Builds**, you see the completed run
+* Click on the build → **Artifacts tab** → You should see the `drop` artifact available to download
+
+---
+
+## 🧠 **Discussion Questions**
+
+1. What is the difference between `npm install` and `npm run build`?
+2. Why are artifacts important in a CI/CD pipeline?
+3. What changes would you make to this pipeline for a Python or Java project?
+
+---
+
+## 🏁 **Wrap-Up**
+
+You've successfully created a Classic pipeline that:
+
+* Connects to GitHub
+* Runs npm commands
+* Publishes build artifacts
+
+This sets the stage for deploying those artifacts in a release pipeline later.
+
+---
+
+👉 Would you like the **release pipeline lab** included here as well for a seamless handoff?
