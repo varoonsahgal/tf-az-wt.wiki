@@ -1,4 +1,4 @@
-## 💻 **Lab: Create a Build Pipeline and Publish Artifacts (Classic Mode)**
+## 💻 **Lab: Create a Build Pipeline and Publish Artifacts)**
 
 ### 🎯 **Objective**
 
