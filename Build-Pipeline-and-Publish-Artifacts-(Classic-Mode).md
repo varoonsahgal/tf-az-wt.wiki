@@ -13,6 +13,11 @@ Create a simple build pipeline in Azure DevOps Classic UI that:
 
 ## 🧰 **Prerequisites**
 
+### 0. **Read here for diff between Azure DevOps and Azure Portal:**
+https://github.com/varoonsahgal/tf-az-wt/wiki/Azure-DevOps-vs-Azure-Portal
+
+
+
 ### 1. **Azure DevOps Account Setup**
 
 If you don’t already have an Azure DevOps account:
@@ -154,4 +159,3 @@ This sets the stage for deploying those artifacts in a release pipeline later.
 
 ---
 
-👉 Would you like the **release pipeline lab** included here as well for a seamless handoff?
