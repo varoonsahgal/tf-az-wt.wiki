@@ -56,7 +56,10 @@ You should see after 1 minute or so (maybe earlier) that the job finishes.  The 
 <img width="898" alt="Screenshot 2025-07-08 at 7 04 37 AM" src="https://github.com/user-attachments/assets/5ffb8af4-78c1-462f-8cc7-daa56cdc08f9" />
 
 
-This is where it stores the war file locally on the agent build machine.  This is called an "agent" machine because like an agent in the real world it acts on your behalf - running the build FOR YOU instead of you running it yourself:
+This is where it stores the war file locally on the agent build machine.  This is called an "agent" machine because like an agent in the real world it acts on your behalf - running the build FOR YOU instead of you running it yourself.
+
+The war file is created in this directory by Azure, where "s" stands for source code /home/vsts/work/1/s/webapp/target/webapp.war :
+
 
 <img width="981" alt="Screenshot 2025-07-08 at 7 10 28 AM" src="https://github.com/user-attachments/assets/31704034-2ef2-45e9-ac66-4ecd8d21417a" />
 
