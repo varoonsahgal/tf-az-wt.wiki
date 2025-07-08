@@ -1,8 +1,70 @@
+## 💻 **Lab: Create a Build Pipeline and Publish Artifacts (Classic Mode)**
+
+### 🎯 **Objective**
+
+Create a simple build pipeline in Azure DevOps Classic UI that:
+
+* Clones a GitHub repo
+* Builds a basic Node.js app (or any sample)
+* Publishes build artifacts
+
+---
+
+## 🧰 **Prerequisites**
+
+### 0. **Read here for diff between Azure DevOps and Azure Portal:**
+https://github.com/varoonsahgal/tf-az-wt/wiki/Azure-DevOps-vs-Azure-Portal
+
+Read here on how to setup billing for your pipeline:
+https://github.com/varoonsahgal/tf-az-wt/wiki/Azure-DevOps-Pipelines-Billing-Setup
+
+
+### 1. **Azure DevOps Account Setup**
+
+If you don’t already have an Azure DevOps account:
+
+1. Go to: [https://dev.azure.com/](https://dev.azure.com)
+2. Sign in with your Microsoft account (or create one)
+3. When prompted, create a new **Azure DevOps Organization**
+
+   * Use a unique name like: `yourname-devops-org`:
+
+
+<img width="581" alt="Screenshot 2025-07-07 at 7 04 46 PM" src="https://github.com/user-attachments/assets/ca6705eb-8443-4f49-bbb2-419c4cc0b8fb" />
+
+
+### 2. **Create a New Azure DevOps Project**
+
+1. Inside your DevOps Organization, click **New Project**
+2. Name the project: `PipelineDemo`
+3. Set **Visibility** to *Private*
+4. Click **Create**
+
+### 3. **Enable Classic Editor **
+
+- The Classic Editor is not visible by default. To enable it:
+
+- In the bottom-left corner, click ⚙️ Organization settings
+
+- In the left-hand menu, under Pipelines, click Settings
+
+- Look for the options:
+
+✅ “Disable creation of classic build pipelines”
+✅ “Disable creation of classic release pipelines”
+
+
+- Make sure these options are unchecked
+- This will enable the “Use the classic editor” link when creating new build and release pipelines.
+
+<img width="1124" alt="Screenshot 2025-07-07 at 7 20 30 PM" src="https://github.com/user-attachments/assets/187a1307-e3a5-4db2-9c86-6c3f2ee72e83" />
+
+# Lab instructions here:
 
 Select Github here:
 <img width="890" alt="Screenshot 2025-07-08 at 1 57 27 AM" src="https://github.com/user-attachments/assets/c986e06a-7e78-47d0-815a-6869ed75157a" />
 
-Be sure to import your Github repo first
+Be sure to import your Github repo first. You can import this project: https://github.com/varoonsahgal/azure-devops-starter.git
 
 Select your repo:
 <img width="980" alt="Screenshot 2025-07-08 at 1 58 24 AM" src="https://github.com/user-attachments/assets/7470625c-65e2-4703-9184-873d6575e3b6" />
