@@ -119,6 +119,11 @@ Click on 1 published and you will see this:
 
 <img width="1251" alt="Screenshot 2025-07-08 at 7 52 54 AM" src="https://github.com/user-attachments/assets/c66a0368-06bf-4318-ad25-be251641931b" />
 
+Also you can see a couple of tests ran as well:
+
+<img width="1044" alt="Screenshot 2025-07-08 at 7 54 35 AM" src="https://github.com/user-attachments/assets/314b6af1-3a8e-43d3-a5a0-8a8b6b1626e5" />
+
+Note that Continuous Integration is actually built into this project - wherein it will automatically run the pipeline whenever any code is changed!
 
 
 
