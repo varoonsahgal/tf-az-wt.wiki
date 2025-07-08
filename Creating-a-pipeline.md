@@ -9,6 +9,15 @@ Select your repo:
 
 Select show more:
 
+
 <img width="821" alt="Screenshot 2025-07-08 at 2 00 47 AM" src="https://github.com/user-attachments/assets/5a1e2bc8-1834-4492-bc93-7b4b1cf35881" />
 
 Then scroll down and select Maven since that's the framework we are using.
+
+Then you will see this page with some yaml:
+
+
+<img width="997" alt="Screenshot 2025-07-08 at 6 43 01 AM" src="https://github.com/user-attachments/assets/e4dddc62-82f5-422e-b63e-2aa95be6ed5b" />
+
+
+Above, Pool represents the Operating System that will be used on a machine that Azure sets up for you.  Why does Azure set up a machine for you?  To run the build in the cloud - this way you do not have to run the build locally
