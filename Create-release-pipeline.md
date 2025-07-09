@@ -69,17 +69,18 @@ It should end up looking like this.  On the left is the build pipeline and on th
 
 <img width="754" alt="Screenshot 2025-07-08 at 10 38 12 PM" src="https://github.com/user-attachments/assets/0d4bf542-23c0-41f3-9fe4-bbac18ec6661" />
 
-Now, if we click on create release up top it will run the full pipeline - build and release (ie CI/CD):
+Now,  click on create release up top it will allow us to run the full pipeline - build and release (ie CI/CD):
 
 
 <img width="1070" alt="Screenshot 2025-07-08 at 10 44 20 PM" src="https://github.com/user-attachments/assets/964fade6-6773-4397-a627-6bed96cc1381" />
 
+This is what pops up:
 
 
+<img width="1135" alt="Screenshot 2025-07-08 at 10 45 59 PM" src="https://github.com/user-attachments/assets/1d5d38fb-4608-4ba2-b0b3-5e764453c3c3" />
 
+Leave the defaults alone and just hit create!
 
-
-
-
+<img width="604" alt="Screenshot 2025-07-08 at 10 50 47 PM" src="https://github.com/user-attachments/assets/b4ca89f6-e786-45a5-a813-239152adc123" />
 
 
