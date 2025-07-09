@@ -141,6 +141,53 @@ Take a look at your YAML file from your build pipeline - what seems to be missin
 
 <img width="1130" alt="Screenshot 2025-07-08 at 11 19 27 PM" src="https://github.com/user-attachments/assets/674dde80-90ab-4942-ad40-8baa14eef065" />
 
+Currently, we have CI in place via the `trigger: main` entry in our build pipeline yaml - this means that the build artifact automatically gets generated whenever a developer commits code to the main branch in our codes' github repository.
+
+However, we do NOT have CD in place - so if we change something in our code that does NOT currently trigger a NEW deployment to our web server with the updated code/build artifact.  
+
+But we can easily enable that. So, go to Releases in the left hand menu.  Then click on Edit towards the top right:
+
+<img width="1405" alt="Screenshot 2025-07-08 at 11 37 32 PM" src="https://github.com/user-attachments/assets/0a0314e7-cb0e-4d8b-a593-45dd14d1599a" />
+
+Then, you will notice in the Artifacts box there is a small lightning bolt - click on that
+
+<img width="757" alt="Screenshot 2025-07-08 at 11 38 44 PM" src="https://github.com/user-attachments/assets/5c46366c-2d53-4899-893d-bc0a1b42898c" />
+
+THen enable the Continuous Deployment Trigger and you can then close the window.  Be sure to hit save!
+
+<img width="601" alt="Screenshot 2025-07-08 at 11 41 16 PM" src="https://github.com/user-attachments/assets/1aeda3e9-85fb-425e-a596-12d38fd07bd2" />
+
+
+Be sure to hit save!
+
+Awesome!  So now we have CD (Continuous Deployment) in place.  But what does that actually mean from a practical standpoint - why do we care?
+
+Well, lets see that in action: go to your Github repository that you imported.  Then, find the index.jsp page under webapp->src->main->webapp->index.jsp.  
+
+Then, go click on the pen icon which will allow you to edit the file - make a change like so:
+
+<img width="1373" alt="Screenshot 2025-07-08 at 11 45 53 PM" src="https://github.com/user-attachments/assets/fd500758-1aab-407d-abbb-c1d884386fc0" />
+
+Click on commit changes and then commit changes again:
+
+<img width="1257" alt="Screenshot 2025-07-08 at 11 47 29 PM" src="https://github.com/user-attachments/assets/ec46803f-c5e3-45c8-8587-3c72657f6f0f" />
+
+This should kick off another build and release!
+
+If you go to releases you should shortly see a new release (build will finish first):
+
+
+<img width="1092" alt="Screenshot 2025-07-08 at 11 55 53 PM" src="https://github.com/user-attachments/assets/1fc180a1-decd-482f-bc3d-2801cbc67202" />
+
+But the coolest thing is that we should see our website get updated.  Take a look:
+
+<img width="1125" alt="Screenshot 2025-07-08 at 11 56 44 PM" src="https://github.com/user-attachments/assets/e7921fae-6015-40a2-a38c-fc52ab322dd2" />
+
+Very nice, no?  So Key takeaways: if we make any change in our code, our build and deploy automagically kick off - no one has to manually build and deploy anymore - the build server and webapp server do all the work for us - we just connect the dots and build a pipeline.
+
+now you should see why its called a pipeline - its a series of steps that allow us ultimately deliver our software updates faster, more consistently!
+
+
 
 
 
