@@ -1,5 +1,8 @@
 GOALS: We want to deploy our build artifact and to do so we will need a server that will run that build artifact (WAR file) and host if for us.
 
+First step: create a new release pipeline and then select "Deploy Azure App Service":
+<img width="1001" alt="Screenshot 2025-07-09 at 11 03 40 AM" src="https://github.com/user-attachments/assets/e0708909-6ffe-4a9c-bbad-48f399f2a2ba" />
+
 Go to the Azure portal and click create a resource:
 
 <img width="1101" alt="Screenshot 2025-07-08 at 9 42 50 PM" src="https://github.com/user-attachments/assets/1fb940ae-b285-43ec-9ff4-63e97f73d734" />
