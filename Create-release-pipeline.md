@@ -21,6 +21,52 @@ You should then see this indicating that the Web App is being prepared - should 
 
 <img width="1234" alt="Screenshot 2025-07-08 at 9 50 35 PM" src="https://github.com/user-attachments/assets/f7553ee8-32fe-4103-a60d-6cf45fe1a236" />
 
+Click on Go to Resource:
+
+
+<img width="1085" alt="Screenshot 2025-07-08 at 9 58 53 PM" src="https://github.com/user-attachments/assets/16b241b7-7efd-4ea6-9fc5-5e452c42bba2" />
+
+Then click on default domain URL here:
+
+<img width="1342" alt="Screenshot 2025-07-08 at 9 59 19 PM" src="https://github.com/user-attachments/assets/9ceb4ef3-35ec-413c-b920-02ccb7734cdc" />
+
+
+Then that should take you to this page (might take a minute to load):
+<img width="1245" alt="Screenshot 2025-07-08 at 9 59 34 PM" src="https://github.com/user-attachments/assets/82f36e80-c063-4aaa-8e78-4770b0fe2913" />
+
+
+Once you have done that in your Release pipeline you can do this - connect to the Datacouch subscription, for app type have web app on linux selected and for app service name put in something unique to yourself:
+
+
+<img width="1112" alt="Screenshot 2025-07-08 at 10 07 11 PM" src="https://github.com/user-attachments/assets/20da9c20-0afd-4115-b9d4-133ec29ba83f" />
+
+
+Next, select Deploy Azure App Service:
+
+<img width="1259" alt="Screenshot 2025-07-08 at 10 10 38 PM" src="https://github.com/user-attachments/assets/85f7e5f5-ecba-4c1e-9ff6-e0a12c663f92" />
+
+
+Under Package or Folder, it should say `$(System.DefaultWorkingDirectory)/**/*.war`- this will select the WAR file that we BUILT earlier - OUR BUILD ARTIFACT - in the build pipeline, and then deploy it to the App server that we just created.  Thus giving us a hosted instance of our application that lives in a hosted web server in Azure!!:
+
+Leave Runtime Stack and other fields blank:
+
+<img width="1363" alt="Screenshot 2025-07-08 at 10 19 36 PM" src="https://github.com/user-attachments/assets/5c131963-a7ce-44e6-b8b6-de97d0fc7c5f" />
+
+Then, click save up top!
+
+NOW WE HAVE TO LINK THE ARTIFACT TO THE RELEASE - BASICALLY WE HAVE TO LINK OUR BUILD PIPELINE WHICH PRODUCES AN ARTIFACT TO THE RELEASE PIPELINE...
+
+So, navigate to the Pipeline Tab, then click on Add in the Artifact Rectangle
+
+<img width="1126" alt="Screenshot 2025-07-08 at 10 25 33 PM" src="https://github.com/user-attachments/assets/7d2ac192-eac7-4159-b1ab-9b7eb1a8a73e" />
+
+Then, select your build project under Source (should only be one project) and then go with all the defaults:
+
+<img width="613" alt="Screenshot 2025-07-08 at 10 36 09 PM" src="https://github.com/user-attachments/assets/0d9c9699-cd06-4b19-8bef-79977530e08e" />
+
+
+
+ 
 
 
 
