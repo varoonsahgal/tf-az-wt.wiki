@@ -1,4 +1,6 @@
-Go to the Azure portal and Click create a resource:
+GOALS: We want to deploy our build artifact and to do so we will need a server that will run that build artifact (WAR file) and host if for us.
+
+Go to the Azure portal and click create a resource:
 
 <img width="1101" alt="Screenshot 2025-07-08 at 9 42 50 PM" src="https://github.com/user-attachments/assets/1fb940ae-b285-43ec-9ff4-63e97f73d734" />
 
