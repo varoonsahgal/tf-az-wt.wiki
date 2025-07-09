@@ -64,9 +64,19 @@ Then, select your build project under Source (should only be one project) and th
 
 <img width="613" alt="Screenshot 2025-07-08 at 10 36 09 PM" src="https://github.com/user-attachments/assets/0d9c9699-cd06-4b19-8bef-79977530e08e" />
 
+It should end up looking like this.  On the left is the build pipeline and on the right is your release pipeline!  Save the project as well:
 
 
- 
+<img width="754" alt="Screenshot 2025-07-08 at 10 38 12 PM" src="https://github.com/user-attachments/assets/0d4bf542-23c0-41f3-9fe4-bbac18ec6661" />
+
+Now, if we click on create release up top it will run the full pipeline - build and release (ie CI/CD):
+
+
+<img width="1070" alt="Screenshot 2025-07-08 at 10 44 20 PM" src="https://github.com/user-attachments/assets/964fade6-6773-4397-a627-6bed96cc1381" />
+
+
+
+
 
 
 
