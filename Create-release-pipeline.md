@@ -137,7 +137,7 @@ You do NOT need to edit these right now, but if you wanted to later, you would g
 <img width="1373" alt="Screenshot 2025-07-08 at 11 17 36 PM" src="https://github.com/user-attachments/assets/55c76cba-61af-4f68-ab3b-db2ac13911b9" />
 
 
-Take a look at your YAML file - what seems to be missing? Think about it - we will discuss in class... (nothing for you to change here):
+Take a look at your YAML file from your build pipeline - what seems to be missing logically? Think about it - we will discuss in class... (nothing for you to change here):
 
 <img width="1130" alt="Screenshot 2025-07-08 at 11 19 27 PM" src="https://github.com/user-attachments/assets/674dde80-90ab-4942-ad40-8baa14eef065" />
 
