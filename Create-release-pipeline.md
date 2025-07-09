@@ -69,7 +69,7 @@ It should end up looking like this.  On the left is the build pipeline and on th
 
 <img width="754" alt="Screenshot 2025-07-08 at 10 38 12 PM" src="https://github.com/user-attachments/assets/0d4bf542-23c0-41f3-9fe4-bbac18ec6661" />
 
-Now,  click on create release up top it will allow us to run the full pipeline - build and release (ie CI/CD):
+Now,  click on create release up top it will allow us to run the release pipeline - the CD in CI/CD:
 
 
 <img width="1070" alt="Screenshot 2025-07-08 at 10 44 20 PM" src="https://github.com/user-attachments/assets/964fade6-6773-4397-a627-6bed96cc1381" />
@@ -82,5 +82,68 @@ This is what pops up:
 Leave the defaults alone and just hit create!
 
 <img width="604" alt="Screenshot 2025-07-08 at 10 50 47 PM" src="https://github.com/user-attachments/assets/b4ca89f6-e786-45a5-a813-239152adc123" />
+
+It will tell you a release has been created up top.  Click it and it takes you to a page like this where it tells you which portion of the pipeline is currently running:
+
+<img width="1075" alt="Screenshot 2025-07-08 at 10 51 56 PM" src="https://github.com/user-attachments/assets/edf6d458-513d-4aee-822b-03ac637fd74a" />
+
+You can click on that and see the logs:
+
+<img width="816" alt="Screenshot 2025-07-08 at 10 54 22 PM" src="https://github.com/user-attachments/assets/ede2bf90-5074-4198-98d0-a3f013f2672b" />
+
+Click on where it says QA environment:
+
+<img width="696" alt="Screenshot 2025-07-08 at 10 59 28 PM" src="https://github.com/user-attachments/assets/f113d027-a68e-485a-8bac-d5c6a7554b99" />
+
+Then, click on where it says Deployment succeeded:
+
+<img width="930" alt="Screenshot 2025-07-08 at 11 00 02 PM" src="https://github.com/user-attachments/assets/1d54a252-72ce-4035-946a-10270f82c044" />
+
+It should take you the agent logs for deploy agent here:
+
+
+<img width="1044" alt="Screenshot 2025-07-08 at 11 02 13 PM" src="https://github.com/user-attachments/assets/bcca11ad-7721-4d7a-a6f8-9b086b45b32b" />
+
+Then, click on Deploy Azure App Service for those logs and scroll down to the app service application URL at the bottom:
+
+<img width="720" alt="Screenshot 2025-07-08 at 11 04 15 PM" src="https://github.com/user-attachments/assets/75fef825-4385-448d-81d1-2fc7a94bb336" />
+
+Put that URL into your browser and append "/webapp" at the end and you should see a webpage that says something like:
+
+`This is a hello world for the Terraform Devops Training Course!`
+
+This is awesome confirmation that the build artifact was indeed deployed to the Azure Web App that you created earlier!
+
+Now, to see your release pipeline you can go to releases on the left menu under Pipelines:
+
+<img width="1380" alt="Screenshot 2025-07-08 at 11 14 00 PM" src="https://github.com/user-attachments/assets/2e226eb6-5716-4a92-ad40-6b933b64cfef" />
+
+Click on the individual Release:
+<img width="1091" alt="Screenshot 2025-07-08 at 11 14 46 PM" src="https://github.com/user-attachments/assets/ce951b9f-e3d2-4e5b-83f5-67c4e8f999ef" />
+
+Then it will take you back to this view where you see the artifact as well
+
+<img width="786" alt="Screenshot 2025-07-08 at 11 15 22 PM" src="https://github.com/user-attachments/assets/94cd2c6f-eb13-4174-8b0c-42d00ace0d45" />
+
+To see your build pipeline, you would just have to navigate back to Pipelines->Pipelines:
+
+Here you will see your build pipeline(s)
+
+<img width="1385" alt="Screenshot 2025-07-08 at 11 16 41 PM" src="https://github.com/user-attachments/assets/865023c1-5b18-4801-ac1f-9306e027f9e7" />
+
+You do NOT need to edit these right now, but if you wanted to later, you would go to the ellipsis and click Edit:
+<img width="1373" alt="Screenshot 2025-07-08 at 11 17 36 PM" src="https://github.com/user-attachments/assets/55c76cba-61af-4f68-ab3b-db2ac13911b9" />
+
+
+Take a look at your YAML file - what seems to be missing? Think about it - we will discuss in class... (nothing for you to change here):
+
+<img width="1130" alt="Screenshot 2025-07-08 at 11 19 27 PM" src="https://github.com/user-attachments/assets/674dde80-90ab-4942-ad40-8baa14eef065" />
+
+
+
+
+
+
+
 
 
