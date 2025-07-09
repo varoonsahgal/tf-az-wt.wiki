@@ -6,7 +6,7 @@ Terraform Workshop: https://github.com/varoonsahgal/tf-azure-workshop
 
 Build pipeline - Azure Devops: https://github.com/varoonsahgal/tf-az-wt/wiki/Creating-a-build-pipeline
 
-
+Release pipeline - https://github.com/varoonsahgal/tf-az-wt/wiki/Create-release-pipeline
 
 
 
