@@ -54,7 +54,7 @@ resource "azurerm_resource_group" "example" {
   name     = "compliance-test-rg"
   location = "eastus"  # 🚫 Violates the policy
 }
-
+```
 
 Then run your DevOps pipeline.
 
