@@ -55,4 +55,4 @@ TerraformApply | Applies plan to Azure infrastructure | ✅ Uses environment pro
 
 
 <hr>
-<p>Let me know if you’d like a visual diagram or a version of this turned into a lab handout for your students.</p></body></html>
+</body></html>
