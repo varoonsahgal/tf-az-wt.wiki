@@ -40,3 +40,18 @@ stages:
     steps:
     - download: current
     - script: terraform apply tfplan
+```
+
+## 🤔 Why the Confusion?
+Azure DevOps still uses "Build" and "Release" terminology (especially in classic pipelines). But with Terraform:
+
+
+"Build" = terraform plan
+
+"Release" = terraform apply
+
+
+You’re not building an app — you’re provisioning infrastructure.
+
+
+
