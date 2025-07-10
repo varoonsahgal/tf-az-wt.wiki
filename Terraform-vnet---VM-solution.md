@@ -61,6 +61,8 @@ resource "azurerm_linux_virtual_machine" "main" {
     azurerm_network_interface.main.id,
   ]
   admin_password = "P@ssword1234!"
+  disable_password_authentication = false
+
 
   os_disk {
     caching              = "ReadWrite"
