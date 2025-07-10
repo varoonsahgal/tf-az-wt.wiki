@@ -1,6 +1,3 @@
-Got it! Here's a **student version** of the lab with **step-by-step instructions**, **hints**, and **solutions hidden inside collapsible sections** — ideal for pasting into a **GitHub Wiki page**. This version *does not* include the full solution up front.
-
----
 
 # 💻 Lab: Create a Virtual Network and Virtual Machine in Azure with Terraform
 
@@ -312,4 +309,3 @@ Type `yes` to confirm and deploy.
 
 ---
 
-Let me know if you want this published as a GitHub repo or markdown file too.
