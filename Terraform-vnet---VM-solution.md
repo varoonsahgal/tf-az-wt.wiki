@@ -1,10 +1,12 @@
-Sure! Here's a **minimal, self-contained Terraform example** that provisions:
+Solution! Here's a **minimal, self-contained Terraform example** that provisions:
 
 * A **Resource Group**
 * A **Virtual Network**
 * A **Subnet**
 * A **Network Interface**
 * A **Linux Virtual Machine**
+
+NOTE THAT YOU WOULD HAVE TO CHANGE THE NAMES TO SOMETHING UNIQUE OTHERWISE YOU WILL RUN INTO NAMING CONFLICTS
 
 All the code is broken into logical `.tf` files that you can organize in your Terraform project:
 
