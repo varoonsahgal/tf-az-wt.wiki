@@ -15,3 +15,7 @@ All of this happens without you needing to touch the YAML again — as long as t
 
 
 <img width="889" alt="Screenshot 2025-07-10 at 1 54 19 AM" src="https://github.com/user-attachments/assets/4a882c04-46aa-492b-84a8-eec66f75385b" />
+
+
+Conclusion: Azure DevOps reads the environment: prod from YAML, then checks the UI for approval rules. That’s why adding an approver in the UI doesn’t (and shouldn’t) change the YAML file.
+
