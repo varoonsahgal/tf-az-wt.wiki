@@ -137,3 +137,5 @@ You may receive an email alert like:
 
 ---
 
+Next up: https://github.com/varoonsahgal/tf-az-wt/wiki/Azure-Policy-and-Initiative
+
