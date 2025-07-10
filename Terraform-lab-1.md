@@ -300,6 +300,9 @@ terraform apply
 Type `yes` to confirm and deploy.
 
 ---
+Finally, upload your files to Github to prepare to run your Terraform in an Azure DevOps pipeline...
+
+---
 
 ## 📘 Azure Docs
 
