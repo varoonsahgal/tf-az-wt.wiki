@@ -10,7 +10,7 @@ Use Terraform to provision:
 * A Public IP and Network Interface
 * A Linux Virtual Machine (no login access required)
 
-> ⚠️ This lab is focused on **provisioning only** — you will **not connect** to the VM.
+> ⚠️ This lab is focused on **provisioning only** — you will **not connect** to the VM.  Also, name all resources uniquely
 
 ---
 
