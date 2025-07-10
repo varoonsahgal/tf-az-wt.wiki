@@ -79,7 +79,7 @@ You can look in:
 
 ---
 
-## 🛠 Optional Step 3: Alert on Failed Terraform Deployment (Activity Log)
+## 🛠 Step 3: Alert on Failed Terraform Deployment (Activity Log)
 
 > You can monitor if someone creates, updates, or fails a deployment to the resource group.
 
@@ -96,6 +96,8 @@ You can look in:
    * Choose "Status equals Failed"
 5. Create an action group (email/webhook)
 6. Save and create the rule
+
+Trigger a failed deployment by following instructions here: https://github.com/varoonsahgal/tf-az-wt/wiki/Trigger-a-failed-deployment
 
 ---
 
