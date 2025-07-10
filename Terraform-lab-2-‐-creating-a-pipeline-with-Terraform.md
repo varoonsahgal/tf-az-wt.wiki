@@ -81,7 +81,4 @@ You should see this - note the permission needed:
 <img width="1038" alt="Screenshot 2025-07-10 at 1 55 57 AM" src="https://github.com/user-attachments/assets/e82dd425-2d24-47a1-a02a-e9b10cbe6efc" />
 
 
-Next up: Lets add an approver here: https://github.com/varoonsahgal/tf-az-wt/wiki/Azure-devops-and-Terraform-%E2%80%90-Adding-an-Approver
-
-
 
