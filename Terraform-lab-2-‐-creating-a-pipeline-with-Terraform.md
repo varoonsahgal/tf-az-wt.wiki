@@ -68,6 +68,20 @@ Your pipeline will run again and this time it should succeed although it will no
 <img width="1186" alt="Screenshot 2025-07-10 at 1 12 32 AM" src="https://github.com/user-attachments/assets/985cde0e-c99c-4830-8845-3d45dc7cd80a" />
 
 
+# Adding approvers
+
+Go here for instructions on that:
+
+https://github.com/varoonsahgal/tf-az-wt/wiki/Azure-devops-and-Terraform-%E2%80%90-Adding-an-Approver
+
+
+You should see this - note the permission needed:
+
+
+<img width="1038" alt="Screenshot 2025-07-10 at 1 55 57 AM" src="https://github.com/user-attachments/assets/e82dd425-2d24-47a1-a02a-e9b10cbe6efc" />
+
+
+
 
 
 
