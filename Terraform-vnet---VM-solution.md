@@ -15,6 +15,7 @@ All the code is broken into logical `.tf` files that you can organize in your Te
 ```hcl
 provider "azurerm" {
   features {}
+  subscription_id = "d52a6d4f-8a6b-4e23-a011-dbb0c8d7eddc"
 }
 
 resource "azurerm_resource_group" "main" {
