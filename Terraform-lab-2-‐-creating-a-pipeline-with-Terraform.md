@@ -9,7 +9,7 @@ https://marketplace.visualstudio.com/items?itemName=ms-devlabs.custom-terraform-
 
 Create a new non-release pipeline -> Github -> your repo that you created earlier.
 
-You need to update the default azure-pipeline YML file to something like this:
+You need to update the default azure-pipeline YML file to something like this - modify the service connection to yours:
 
 ```
 trigger:
@@ -38,8 +38,26 @@ steps:
       terraform plan -out=tfplan
       terraform apply -auto-approve tfplan
 
-
 ```
+
+On first run of your TF pipeline you may need to grant permission - go ahead and do so:
+
+<img width="907" alt="Screenshot 2025-07-10 at 12 45 18 AM" src="https://github.com/user-attachments/assets/cd5b6ba2-8cca-4c54-adef-12644b877589" />
+
+
+
+You might get this error since you already ran your Terraform:
+
+│ Error: A resource with the ID "/subscriptions/d52a6d4f-8a6b-4e23-a011-dbb0c8d7eddc/resourceGroups/myTFResourceGroup" already exists - to be managed via Terraform this resource needs to be imported into the State. Please see the resource documentation for "azurerm_resource_group" for more information.
+
+What should you do here?
+
+Well, you really need to store state remotely - read here for more info:
+
+https://github.com/varoonsahgal/tf-azure-workshop/tree/main/module-3#level-2-store-state-in-a-remote-backend
+
+
+
 
 
 
