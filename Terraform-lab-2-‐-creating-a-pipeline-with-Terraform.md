@@ -57,6 +57,12 @@ Well, you really need to store state remotely - read here for more info:
 https://github.com/varoonsahgal/tf-azure-workshop/tree/main/module-3#level-2-store-state-in-a-remote-backend
 
 
+Try and see if you can get it to work with a remote backend.  If not, it's OK!  Not super important as long as you understand the concept.
+
+What you can do for now is just copy over the terraform.tfstate file that you have locally into your Github repository at the same level as main.tf file - although keep in mind this is NOT an acceptable solution for a project with many collaborators.
+
+
+
 
 
 
