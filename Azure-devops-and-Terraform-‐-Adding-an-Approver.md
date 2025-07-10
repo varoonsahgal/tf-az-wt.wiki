@@ -187,6 +187,7 @@ Now in your DevOps UI under **Pipelines > Run > Artifacts > terraformPlan**, the
 You can even have them **check it before hitting "Approve"**.
 
 ---
+Next up: lets add Monitor Integration: https://github.com/varoonsahgal/tf-az-wt/wiki/Azure-Monitor-integration
 
 
 
