@@ -1,4 +1,6 @@
 ❓ Why doesn’t Azure DevOps update the YAML when I add an approver to an environment?
+
+
 ✅ Because Azure DevOps separates pipeline logic (YAML) from deployment policies (UI configuration) — on purpose.
 
 
