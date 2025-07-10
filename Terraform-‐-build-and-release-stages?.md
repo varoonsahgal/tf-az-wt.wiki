@@ -1,17 +1,42 @@
-<html><head></head><body>
-## Terraform in azure devops - do we need build and release stages?
+# 🛠️ Do You Need Build and Release Stages for Terraform in Azure DevOps?
 
-<p><strong>No, you <em>don't need</em> traditional "build" and "release" stages when using Terraform in Azure DevOps.</strong></p>
-<p>Terraform is not like a Java or Node.js app — there's <strong>no build artifact</strong> to compile. Instead, Terraform workflows are more like "plan" → "apply" steps.</p>
-<hr>
-<h3>✅ What You Actually Need Instead:</h3>
+## 🚨 Short Answer:
+**No, you _don’t need_ traditional "build" and "release" stages when using Terraform in Azure DevOps.**
 
-Stage | Purpose
--- | --
-Terraform Plan (in a pipeline job) | Generates and shows a preview of infrastructure changes
-Terraform Apply (in a separate job or stage) | Applies the changes to Azure
-✅ Optional: Manual Approval Gate | Prevents accidental or destructive changes in prod
+Terraform doesn't build an app — it provisions infrastructure. Instead of a build artifact, you work with `terraform plan` and `terraform apply`.
 
+---
 
-<hr>
-</body></html>
+## ✅ What You Actually Need:
+
+| Stage               | Purpose                                             |
+|--------------------|-----------------------------------------------------|
+| **Terraform Plan**  | Shows what Terraform will do (preview only)        |
+| **Terraform Apply** | Actually makes the changes in Azure                |
+| ✅ Optional: **Approval Gate** | Adds manual approval before applying (great for prod) |
+
+---
+
+## 📄 Typical Azure DevOps YAML for Terraform
+
+```yaml
+trigger:
+- main
+
+stages:
+- stage: TerraformPlan
+  jobs:
+  - job: plan
+    steps:
+    - script: terraform init
+    - script: terraform plan -out=tfplan
+    - publish: tfplan
+
+- stage: TerraformApply
+  dependsOn: TerraformPlan
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  jobs:
+  - job: apply
+    steps:
+    - download: current
+    - script: terraform apply tfplan
