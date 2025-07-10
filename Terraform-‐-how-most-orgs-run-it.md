@@ -1,4 +1,6 @@
-<html><head></head><body><p>Yes—<strong>most mature organizations</strong> that use Terraform and Azure <strong>do run Terraform in CI/CD pipelines</strong>, especially for production environments.</p>
+<html><head></head><body><p><strong>Most mature organizations</strong> that use Terraform and Azure <strong>do run Terraform in CI/CD pipelines</strong>, especially for production environments.</p>
+
+
 <p>Here’s how it usually breaks down:</p>
 <hr>
 <h3>✅ <strong>What Most Organizations Do</strong></h3>
