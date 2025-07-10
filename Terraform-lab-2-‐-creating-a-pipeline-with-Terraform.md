@@ -59,9 +59,13 @@ https://github.com/varoonsahgal/tf-azure-workshop/tree/main/module-3#level-2-sto
 
 Try and see if you can get it to work with a remote backend.  If not, it's OK!  Not super important as long as you understand the concept.
 
-What you can do for now is just copy over the terraform.tfstate file that you have locally into your Github repository at the same level as main.tf file - although keep in mind this is NOT an acceptable solution for a project with many collaborators.
+What you can do for now is just copy over the contents of the terraform.tfstate file that you have locally into your Github repository at the same level as main.tf file.  So, create a new file in Github with the name terraform.tfstate with the same exact contents.  Although keep in mind this is NOT an acceptable solution for a project with many collaborators.
 
 
+Your pipeline will run again and this time it should succeed although it will not create any new resources:
+
+
+<img width="1186" alt="Screenshot 2025-07-10 at 1 12 32 AM" src="https://github.com/user-attachments/assets/985cde0e-c99c-4830-8845-3d45dc7cd80a" />
 
 
 
