@@ -110,13 +110,9 @@ resource "azurerm_policy_assignment" "allowed_locs" {
 ```
 
 
-
-<html><head></head><body>
-Concept | Value
--- | --
-Azure Policy | Prevents misconfigured resources
-Initiative | Groups policies for consistent governance
-Terraform + Azure Policy | Teaches us real-world compliance enforcement
-Failure is expected | Policy failures are good — they show controls work!
-
-</body></html>
+| Concept                     | Value                                               |
+|----------------------------|-----------------------------------------------------|
+| Azure Policy               | Prevents misconfigured resources                    |
+| Initiative                 | Groups policies for consistent governance           |
+| Terraform + Azure Policy   | Teaches us real-world compliance enforcement        |
+| Failure is expected        | Policy failures are good — they show controls work! |
