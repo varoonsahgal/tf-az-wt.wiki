@@ -177,6 +177,60 @@ Your pipeline will run again and this time it should succeed although it will no
 <img width="1186" alt="Screenshot 2025-07-10 at 1 12 32 AM" src="https://github.com/user-attachments/assets/985cde0e-c99c-4830-8845-3d45dc7cd80a" />
 
 
+# Adding a Service Connection
+
+<html><head></head><body>
+<p>🔄 <strong>"Service Principal" is now called "App Registration (automatic)" or "App Registration (manual)"</strong><br>
+🔐 Credentials are either <strong>Workload Identity Federation</strong> or <strong>Client Secret</strong></p>
+</blockquote>
+<hr>
+<h2>✅ How to Choose Each Option (Modern UI Mapping)</h2>
+<h3>🔹 <strong>Identity Type</strong></h3>
+
+UI Option | What it Actually Means | When to Use
+-- | -- | --
+App registration (automatic) ✅ | Terraform uses a new service principal (SP) that DevOps creates for you | ✅ Most common and easiest choice for pipelines
+App registration (manual) | You already created a SP (App Registration) manually in Azure | Use only if your org won’t let DevOps create one
+Managed Identity 🧪 | Uses an Azure VM’s or agent's managed identity (not used in classic pipeline context) | Use only with self-hosted agents running in Azure
+
+
+<p>✅ <strong>Recommended</strong>: <strong>Choose "Secret"</strong> — this will let Azure DevOps store the service principal's client secret securely.</p>
+<hr>
+<h2>✅ Final Settings</h2>
+<ul>
+<li>
+<p><strong>Identity type</strong>: <code inline="">App registration (automatic)</code></p>
+</li>
+<li>
+<p><strong>Credential type</strong>: <code inline="">Secret</code></p>
+</li>
+<li>
+<p><strong>Scope</strong>: Choose your subscription (or restrict to a specific resource group)</p>
+</li>
+<li>
+<p><strong>Grant access to all pipelines</strong>: ✔ Yes</p>
+</li>
+<li>
+<p><strong>Name</strong>: Use something like <code inline="">AzureSP-TF-Dev</code></p>
+</li>
+</ul>
+<hr>
+<h2>🧠 Why This Works</h2>
+<p>When you select <code inline="">App Registration (automatic)</code> + <code inline="">Secret</code>:</p>
+<ul>
+<li>
+<p>Azure DevOps automatically creates an <strong>App Registration</strong> (aka Service Principal) in your Azure AD tenant.</p>
+</li>
+<li>
+<p>It gives that SP the proper role assignment (like Contributor) on your subscription or resource group.</p>
+</li>
+<li>
+<p>The <strong>client ID</strong> and <strong>secret</strong> are securely stored in DevOps for pipeline authentication.</p>
+</li>
+</ul>
+<hr>
+</body></html>
+
 # Adding approvers
 
 Go here for instructions on that:
