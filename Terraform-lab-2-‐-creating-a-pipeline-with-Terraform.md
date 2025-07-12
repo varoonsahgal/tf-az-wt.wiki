@@ -79,9 +79,92 @@ Select Blob storage, as Terraform does not support using Azure File Shares as a 
 
 <img width="915" height="296" alt="Screenshot 2025-07-12 at 11 06 40 AM" src="https://github.com/user-attachments/assets/e5645bd3-4736-4be2-b943-54b6d11427e6" />
 
-Go with all the defaults and then click on `Review and Create`.
+Go with all the defaults and then click on `Review and Create`, and then `Create`.
+
+Then, click on Go to Resource:
 
 
+Then, search for Containers in the left hand bar:
+
+<img width="1244" height="430" alt="Screenshot 2025-07-12 at 11 10 39 AM" src="https://github.com/user-attachments/assets/9aecd63a-a641-4688-a144-72141c7cb1d2" />
+
+You will need to add a Container with the name `tfstate`:
+
+<img width="1433" height="425" alt="Screenshot 2025-07-12 at 11 12 26 AM" src="https://github.com/user-attachments/assets/d1896baa-0f74-4a53-9418-cfd866654b1f" />
+
+To summarize the steps When creating the storage account:
+
+✅ Choose Blob Storage under Storage account kind (StorageV2, BlobStorage, etc.).
+
+✅ After creation, go to Containers under Data storage.
+
+✅ Click + Container and name it tfstate (or anything you reference in your backend block).
+
+Great question. Here's a **clear explanation** of why a **container** is used in Azure Blob Storage for Terraform:
+
+---
+
+## ✅ Why a **container** is needed in Azure Blob Storage
+
+### 🔹 Think of a container as a folder for blobs
+
+In Azure Blob Storage:
+
+* A **storage account** is the top-level resource.
+* A **container** is like a **folder** inside the storage account.
+* Inside that container, you store individual **blobs** (files), like `terraform.tfstate`.
+
+---
+
+## 📦 Terraform’s Use Case
+
+Terraform needs to store a **single state file** (e.g., `terraform.tfstate`) and possibly a lock file. It stores that file as a **blob** inside a container.
+
+Your backend config tells Terraform:
+
+```hcl
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "my-rg-vs"
+    storage_account_name = "mytfstateacctvs"
+    container_name       = "tfstate"         # 👈 This is the container (like a folder)
+    key                  = "terraform.tfstate" # 👈 This is the blob (file)
+  }
+}
+```
+
+So in Azure, this means:
+
+```
+Storage Account: mytfstateacctvs
+└── Container: tfstate
+    └── Blob (File): terraform.tfstate
+```
+
+---
+
+## 🚀 Why Terraform Needs It
+
+1. ✅ **Organized storage** – you might store multiple `.tfstate` files in one container (e.g., `dev.tfstate`, `prod.tfstate`).
+2. ✅ **Granular access control** – Azure allows you to apply policies at the container level.
+3. ✅ **State locking** – with the container, Terraform can create a `.tflock` blob to prevent concurrent writes (if you enable locking with Azure Storage).
+
+---
+
+## 🔐 Security Tip
+
+You can use **container-level RBAC** or **private access policies** to tightly control who/what can read or write the state.
+
+---
+
+## ✅ Summary
+
+> The **container** is required because it's the logical bucket inside your Azure Storage Account where Terraform stores the `.tfstate` file as a blob.
+
+
+
+
+**
 
 Try and see if you can get it to work with a remote backend.  If not, it's OK!  Not super important as long as you understand the concept.
 
