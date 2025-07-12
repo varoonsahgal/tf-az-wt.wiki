@@ -333,3 +333,20 @@ Security Policy | Federated Credential config in Azure AD
 </blockquote>
 <p>It's more secure, less risky, and perfect for automation.</p>
 <hr></body></html>
+
+# Service Principals
+
+<html><head></head><body><p>✅ <strong>A Service Principal (SP) lives in Azure Active Directory</strong>, now called <strong>Microsoft Entra ID</strong>.</p>
+<p>Let’s clarify:</p>
+<hr>
+<h2>🧠 Where Does a Service Principal Live?</h2>
+
+Concept | Description
+-- | --
+App Registration | Created in Microsoft Entra ID (Azure AD). It defines the app identity — like a template.
+Service Principal | Also lives in Entra ID. It’s the actual instance of the app identity in a tenant that can be assigned permissions (like RBAC).
+Azure Subscription | The SP is granted access (RBAC) to subscriptions, resource groups, etc. — but the SP itself lives in Entra ID.
+
+
+<hr>
+<p>Let me know if you’d like a visual diagram or a query to list SPs via Azure CLI or PowerShell!</p></body></html>
