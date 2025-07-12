@@ -52,9 +52,35 @@ You might get this error since you already ran your Terraform:
 
 What should you do here?
 
-Well, you really need to store state remotely - read here for more info:
+Well, you really need to store state remotely - 
 
-https://github.com/varoonsahgal/tf-azure-workshop/tree/main/module-3#level-2-store-state-in-a-remote-backend
+Add this block to your main.tf file - replace the names with your own, get rid of the `<` and `>`:
+
+```
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "my-rg-<your-name>"
+    storage_account_name = "mytfstateacct<your-name>"
+    container_name       = "tfstate"
+    key                  = "terraform.tfstate"
+  }
+}
+```
+
+
+Terraform expects this storage account to exist already. Just adding it to the main.tf does NOT create it.  
+
+So, you can create it manually via the Azure portal.  (Note: Via the CLI is an option as well)
+
+Please ensure the RG name and SA name match up when you create it in the portal.
+
+Select Blob storage, as Terraform does not support using Azure File Shares as a backend:
+
+
+<img width="915" height="296" alt="Screenshot 2025-07-12 at 11 06 40 AM" src="https://github.com/user-attachments/assets/e5645bd3-4736-4be2-b943-54b6d11427e6" />
+
+Go with all the defaults and then click on `Review and Create`.
+
 
 
 Try and see if you can get it to work with a remote backend.  If not, it's OK!  Not super important as long as you understand the concept.
