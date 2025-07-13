@@ -1,4 +1,4 @@
-<html><head></head><body><p>Great — you're ready to let <strong>Terraform authenticate on its own</strong> in Azure DevOps using <code inline="">ARM_CLIENT_ID</code>, <code inline="">ARM_CLIENT_SECRET</code>, etc.</p>
+<html><head></head><body><p>We want to let <strong>Terraform authenticate on its own</strong> in Azure DevOps using <code inline="">ARM_CLIENT_ID</code>, <code inline="">ARM_CLIENT_SECRET</code>, etc.</p>
 <p>Here’s how to <strong>safely set those environment variables</strong> in your Azure DevOps pipeline.</p>
 <hr>
 <h2>✅ Goal</h2>
