@@ -1,4 +1,28 @@
-<html><head></head><body><p>We want to let <strong>Terraform authenticate on its own</strong> in Azure DevOps using <code inline="">ARM_CLIENT_ID</code>, <code inline="">ARM_CLIENT_SECRET</code>, etc.</p>
+<html><head></head><body><p>
+
+To avoid this error:
+
+```
+Initializing the backend...
+╷
+│ Error: Error building ARM Config: Authenticating using the Azure CLI is only supported as a User (not a Service Principal).
+│ 
+│ To authenticate to Azure using a Service Principal, you can use the separate 'Authenticate using a Service Principal'
+│ auth method - instructions for which can be found here: https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/service_principal_client_secret
+│ 
+│ Alternatively you can authenticate using the Azure CLI by using a User Account.
+│ 
+│ 
+╵
+```
+
+<img width="1478" height="484" alt="Screenshot 2025-07-13 at 2 40 32 PM" src="https://github.com/user-attachments/assets/6316dfeb-fdcd-418f-bb12-27e4bbee5760" />
+
+
+
+
+
+We want to let <strong>Terraform authenticate on its own</strong> in Azure DevOps using <code inline="">ARM_CLIENT_ID</code>, <code inline="">ARM_CLIENT_SECRET</code>, etc.</p>
 <p>Here’s how to <strong>safely set those environment variables</strong> in your Azure DevOps pipeline.</p>
 <hr>
 <h2>✅ Goal</h2>
