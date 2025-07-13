@@ -39,4 +39,15 @@ ARM_SUBSCRIPTION_ID | your Azure subscription ID | ✅
 
 
 <hr>
+
+# Referencing the environment variables from YAML:
+
+To reference a variable in YAML, prefix it with a dollar sign and enclose it in parentheses. For example: $(ARM_CLIENT_ID)
+To use a variable in a script, use environment variable syntax.
+Replace . and space with _, capitalize the letters, and then use your platform's syntax for referencing an environment variable. Examples:
+Batch script: %ARM_CLIENT_ID%
+PowerShell script: ${env:ARM_CLIENT_ID}
+Bash script: $(ARM_CLIENT_ID)
+To use a secret variable in a script, you must explicitly map it as an environment variable.
+
 </body></html>
