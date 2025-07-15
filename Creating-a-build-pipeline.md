@@ -5,7 +5,7 @@
 Create a simple build pipeline in Azure DevOps Classic UI that:
 
 * Clones a GitHub repo
-* Builds a basic Node.js app (or any sample)
+* Builds a basic Java application
 * Publishes build artifacts
 
 ---
