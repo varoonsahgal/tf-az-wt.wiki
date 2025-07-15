@@ -96,4 +96,4 @@ Detection-only | Use plan to detect without applying.
 </li>
 </ul>
 <hr>
-<p>Let me know if you’d like this formatted as a GitHub Wiki or LMS-friendly Markdown page!</p></body></html>
+</body></html>
