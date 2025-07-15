@@ -64,7 +64,14 @@ If you don’t already have an Azure DevOps account:
 Select Github here:
 <img width="890" alt="Screenshot 2025-07-08 at 1 57 27 AM" src="https://github.com/user-attachments/assets/c986e06a-7e78-47d0-815a-6869ed75157a" />
 
-Be sure to import your Github repo first. You can import this project: https://github.com/varoonsahgal/azure-devops-starter.git
+Be sure to import my sample Github repo first.  Importing is a quick way to create YOUR own copy of a repository. You can go here to import a repository: 
+
+To import a repo go to: https://github.com/new/import
+
+Then where it says `The URL for your source repository` you can put in my starter repository here: https://github.com/varoonsahgal/azure-devops-starter.git
+
+
+No need for username/password fields - but do give the repository a name and leave it public as well.
 
 Select your repo:
 <img width="980" alt="Screenshot 2025-07-08 at 1 58 24 AM" src="https://github.com/user-attachments/assets/7470625c-65e2-4703-9184-873d6575e3b6" />
