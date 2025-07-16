@@ -1,4 +1,6 @@
-<html><head></head><body><p>Here’s how you can <strong>convert this lab to Azure</strong>, keeping the same spirit of variable testing using input variables, output values, and <code inline="">.tfvars</code> files. Instead of creating an AWS EC2 instance, we'll create an <strong>Azure Virtual Network (VNet)</strong> and demonstrate tagging it using a variable. This works well because Azure VNets support tags, are easy to provision, and are universally needed.</p>
+<html><head></head><body><p> 
+
+Here we will create an <strong>Azure Virtual Network (VNet)</strong> and demonstrate tagging it using a variable. This works well because Azure VNets support tags, are easy to provision, and are universally needed.</p>
 <hr>
 <h2>🧪 Lab: Variables in Terraform with Azure</h2>
 <h3>✅ Objective</h3>
