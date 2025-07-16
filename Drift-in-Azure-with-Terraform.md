@@ -142,5 +142,6 @@ terraform refresh | ⚠️ Deprecated | ❌ Avoid unless advanced use
 </li>
 </ul>
 <hr>
-Also read here: [here](https://github.com/varoonsahgal/tf-az-wt/wiki/Portal-Access-%E2%80%90-Drift)
+Also read here: https://github.com/varoonsahgal/tf-az-wt/wiki/Portal-Access-%E2%80%90-Drift
+
 </body></html>
