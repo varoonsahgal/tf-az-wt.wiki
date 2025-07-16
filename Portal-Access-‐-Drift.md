@@ -26,16 +26,21 @@ Pipeline misconfiguration | A CI/CD pipeline applies from an unintended environm
 </body></html>
 
 
-<h2> Best Practices to Truly Minimize Drift</h2>
-<html><head></head><body>
-Strategy | Benefit
--- | --
-🔐 RBAC + Policy control | Restrict infra changes to Terraform-only paths
-🛠️ CI/CD enforcement | All infra changes go through version-controlled pipelines
-🔍 Scheduled terraform plan | Regularly detects and alerts on drift
-📊 Audit logs | Monitor Azure activity logs for unexpected changes
-📦 Manage all infra in .tf | Don’t leave “half-managed” resources
+<html><head></head><body><p>Certainly! Here's a clean and professional version of the <strong>✅ Best Practices to Truly Minimize Drift</strong> table:</p>
+<hr>
+<h3>✅ Best Practices to Truly Minimize Drift</h3>
 
-</body></html>
+Best Practice | Why It Helps
+-- | --
+🔐 RBAC + Policy Control | Prevents unauthorized or manual changes via Portal, CLI, or API
+🛠️ CI/CD Enforcement | Ensures all changes go through peer-reviewed, version-controlled pipelines
+🔍 Scheduled terraform plan | Detects drift early by comparing desired vs. actual infrastructure regularly
+📊 Audit Logs Monitoring | Alerts teams when unexpected changes occur (via Azure Activity Logs, etc.)
+📦 Manage All Infra in .tf | Reduces “partially-managed” resources that cause silent drift
+❗ Use -detailed-exitcode in Plan | Automatically fail CI builds if drift is detected
+🧪 Lock Terraform Version | Prevents behavior changes or upgrades from altering plan/apply logic
+
+
+<hr></body></html>
 
 
