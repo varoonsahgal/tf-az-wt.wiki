@@ -5,7 +5,11 @@
 <p>Understand how Terraform detects <strong>drift</strong> by manually modifying a resource in the Azure Portal and observing the plan output.</p>
 <hr>
 <h2>🧱 <strong>Step-by-Step Instructions</strong></h2>
-<h3>📁 1. Create the following files in a folder on your VM (just do a `mkdir tfdrift` and then a `cd tfdrift` then `code .` and create a main.tf file:)</h3>
+<h3>📁 1. Create the following files in a folder on your VM (just do a `mkdir tfdrift` and then a `cd tfdrift` then `code .` and create a main.tf file:)
+
+Then, go ahead and put in your name for the storage account and resource group:
+
+</h3>
 <hr>
 <h4><code inline="">main.tf</code></h4>
 <pre><code class="language-hcl">provider "azurerm" {
@@ -14,12 +18,12 @@
 }
 
 resource "azurerm_resource_group" "example" {
-  name     = "tf-drift-lab-rg"
+  name     = "tf-drift-<yourname>"
   location = "westus2"
 }
 
 resource "azurerm_storage_account" "example" {
-  name                     = "tfdriftlabsa123"
+  name                     = "tfdrift<yourname>"
   resource_group_name      = azurerm_resource_group.example.name
   location                 = azurerm_resource_group.example.location
   account_tier             = "Standard"
