@@ -7,7 +7,7 @@
 <h2>🧱 <strong>Step-by-Step Instructions</strong></h2>
 <h3>📁 1. Create the following files in a folder on your VM (just do a `mkdir tfdrift` and then a `cd tfdrift` then `code .` and create a main.tf file:)
 
-Then, go ahead and put in your name for the storage account and resource group:
+Then, go ahead and put in your name for the storage account and resource group where it says `yourname`:
 
 </h3>
 <hr>
@@ -18,12 +18,12 @@ Then, go ahead and put in your name for the storage account and resource group:
 }
 
 resource "azurerm_resource_group" "example" {
-  name     = "tf-drift-<yourname>"
+  name     = "tf-drift-yourname"
   location = "westus2"
 }
 
 resource "azurerm_storage_account" "example" {
-  name                     = "tfdrift<yourname>"
+  name                     = "tfdriftyourname"
   resource_group_name      = azurerm_resource_group.example.name
   location                 = azurerm_resource_group.example.location
   account_tier             = "Standard"
