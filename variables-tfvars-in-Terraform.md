@@ -1,6 +1,9 @@
 <html><head></head><body><p> 
 
-Here we will create an <strong>Azure Virtual Network (VNet)</strong> and demonstrate tagging it using a variable. This works well because Azure VNets support tags, are easy to provision, and are universally needed.  Be sure to use unique names!</p>
+Here we will create an <strong>Azure Virtual Network (VNet)</strong> and demonstrate tagging it using a variable. This works well because Azure VNets support tags, are easy to provision, and are universally needed.  
+
+
+Be sure to use unique names for everything!</p>
 <hr>
 <h2>🧪 Lab: Variables in Terraform with Azure</h2>
 <h3>✅ Objective</h3>
