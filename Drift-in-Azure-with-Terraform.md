@@ -70,7 +70,7 @@ terraform apply -auto-approve
 </code></pre>
 <p>✅ This is Terraform detecting <strong>drift</strong> — the actual resource in Azure no longer matches what's in <code inline="">.tf</code> and <code inline="">terraform.tfstate</code>.</p>
 <hr>
-<h2>🧠 <strong>Student Takeaways</strong></h2>
+<h2>🧠 <strong>Key Takeaways</strong></h2>
 
 Concept | Insight
 -- | --
@@ -83,7 +83,7 @@ Detection-only | Use plan to detect without applying.
 
 <hr>
 <h2>🏆 Bonus Challenge</h2>
-<p>Have students:</p>
+<p>You can try these if you finish early:</p>
 <ul>
 <li>
 <p>Change the <strong>replication type</strong> (<code inline="">LRS</code> → <code inline="">GRS</code>) manually.</p>
