@@ -69,7 +69,11 @@ terraform apply -auto-approve
         }
     }
 </code></pre>
-<p>✅ This is Terraform detecting <strong>drift</strong> — the actual resource in Azure no longer matches what's in <code inline="">.tf</code> and <code inline="">terraform.tfstate</code>.</p>
+<p>✅ This is Terraform detecting <strong>drift</strong> — the actual resource in Azure no longer matches what's in <code inline="">.tf</code> and <code inline="">terraform.tfstate</code>.
+
+If you were to run apply then Terraform would update the actual resource in Azure to match up with the tag value that is in the main.tf file (desired state).
+
+</p>
 <hr>
 <h2>🧠 <strong>Key Takeaways</strong></h2>
 
