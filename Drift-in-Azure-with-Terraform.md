@@ -86,6 +86,47 @@ Recovery | Terraform can reconcile drift automatically (apply).
 Detection-only | Use plan to detect without applying.
 
 
+<h3>🔄 How Does <code inline="">terraform plan</code> Handle Refresh?</h3>
+<p>Every time you run:</p>
+<pre><code class="language-bash">terraform plan
+</code></pre>
+<p>Terraform <strong>automatically performs a refresh</strong> of your real cloud infrastructure. This means:</p>
+<ul>
+<li>
+<p>It queries Azure (or any provider) to fetch the <strong>actual current state</strong> of your resources.</p>
+</li>
+<li>
+<p>It then compares that live state with your Terraform configuration (<code inline="">.tf</code>) and state file (<code inline="">terraform.tfstate</code>).</p>
+</li>
+<li>
+<p>Any differences (i.e., drift) will appear in the plan output.</p>
+</li>
+</ul>
+<p>✅ <strong>You do NOT need to run <code inline="">terraform refresh</code> manually</strong> in most cases — that command is now considered <strong>deprecated</strong> as of Terraform v1.6+.</p>
+<hr>
+<h3>📌 When Might You Still Use <code inline="">terraform refresh</code> (Rarely)?</h3>
+<p>In interactive or advanced workflows:</p>
+<ul>
+<li>
+<p>You want to <strong>manually sync</strong> the <code inline="">.tfstate</code> file to match real infrastructure <strong>without planning or applying</strong>.</p>
+</li>
+<li>
+<p>Example: Running automated health checks or audits outside a CI pipeline.</p>
+</li>
+</ul>
+<p>⚠️ But for day-to-day usage in CI/CD and IaC, <strong>just running <code inline="">plan</code> is enough</strong> — it refreshes automatically.</p>
+<hr>
+<h3>🧠 Summary</h3>
+
+Action | Does it refresh state? | Should you use it?
+-- | -- | --
+terraform plan | ✅ Yes | ✅ Yes – primary way to detect drift
+terraform apply | ✅ Yes (implicitly via plan) | ✅ Yes – apply desired state
+terraform refresh | ⚠️ Deprecated | ❌ Avoid unless advanced use
+
+
+
+
 <hr>
 <h2>🏆 Bonus Challenge</h2>
 <p>You can try these out too:</p>
