@@ -26,7 +26,7 @@ Pipeline misconfiguration | A CI/CD pipeline applies from an unintended environm
 </body></html>
 
 
-<html><head></head><body><p>Certainly! Here's a clean and professional version of the <strong>✅ Best Practices to Truly Minimize Drift</strong> table:</p>
+<html><head></head><body>
 <hr>
 <h3>✅ Best Practices to Truly Minimize Drift</h3>
 
