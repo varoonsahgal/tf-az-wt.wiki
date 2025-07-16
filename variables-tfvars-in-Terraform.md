@@ -83,6 +83,7 @@ output "vnet_location" {
 }
 </code></pre>
 <hr>
+Change the values here to something unique to avoid conflicting with other students!
 <h3>🔧 <code inline="">testing.tfvars</code></h3>
 <pre><code class="language-hcl">tag_name = "MyCustomTag"
 vnet_name = "custom-vnet-from-var"
