@@ -5,7 +5,7 @@
 <p>Understand how Terraform detects <strong>drift</strong> by manually modifying a resource in the Azure Portal and observing the plan output.</p>
 <hr>
 <h2>🧱 <strong>Step-by-Step Instructions</strong></h2>
-<h3>📁 1. Create the following files in a folder on your VM (just do a `mkdir tfdrift` and then a `cd tfdrift` then `code .` and create a main.tf file:</h3>
+<h3>📁 1. Create the following files in a folder on your VM (just do a `mkdir tfdrift` and then a `cd tfdrift` then `code .` and create a main.tf file:)</h3>
 <hr>
 <h4><code inline="">main.tf</code></h4>
 <pre><code class="language-hcl">provider "azurerm" {
