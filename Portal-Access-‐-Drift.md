@@ -24,3 +24,18 @@ Pipeline misconfiguration | A CI/CD pipeline applies from an unintended environm
 <strong>❌ False.</strong> Portal is just one way infra can be changed — not the only one.</p>
 </blockquote>
 </body></html>
+
+
+<h2> Best Practices to Truly Minimize Drift</h2>
+<html><head></head><body>
+Strategy | Benefit
+-- | --
+🔐 RBAC + Policy control | Restrict infra changes to Terraform-only paths
+🛠️ CI/CD enforcement | All infra changes go through version-controlled pipelines
+🔍 Scheduled terraform plan | Regularly detects and alerts on drift
+📊 Audit logs | Monitor Azure activity logs for unexpected changes
+📦 Manage all infra in .tf | Don’t leave “half-managed” resources
+
+</body></html>
+
+
