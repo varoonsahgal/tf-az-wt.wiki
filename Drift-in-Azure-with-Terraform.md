@@ -5,7 +5,7 @@
 <p>Understand how Terraform detects <strong>drift</strong> by manually modifying a resource in the Azure Portal and observing the plan output.</p>
 <hr>
 <h2>🧱 <strong>Step-by-Step Instructions</strong></h2>
-<h3>📁 1. Create the following files in your repo</h3>
+<h3>📁 1. Create the following files in a folder on your VM (just do a `mkdir tfdrift` and then a `cd tfdrift` then `code .` and create a main.tf file:</h3>
 <hr>
 <h4><code inline="">main.tf</code></h4>
 <pre><code class="language-hcl">provider "azurerm" {
@@ -30,10 +30,7 @@ resource "azurerm_storage_account" "example" {
   }
 }
 </code></pre>
-<hr>
-<h4><code inline="">variables.tf</code> and <code inline="">outputs.tf</code></h4>
-<p>Optional – this exercise doesn't require them. Keep things minimal.</p>
-<hr>
+
 <h3>🖥️ 2. Run Terraform Commands</h3>
 <pre><code class="language-bash">terraform init
 terraform apply -auto-approve
@@ -83,7 +80,7 @@ Detection-only | Use plan to detect without applying.
 
 <hr>
 <h2>🏆 Bonus Challenge</h2>
-<p>You can try these if you finish early:</p>
+<p>You can try these out too:</p>
 <ul>
 <li>
 <p>Change the <strong>replication type</strong> (<code inline="">LRS</code> → <code inline="">GRS</code>) manually.</p>
