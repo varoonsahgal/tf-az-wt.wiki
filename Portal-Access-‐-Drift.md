@@ -1,6 +1,6 @@
 <html><head></head><body><p>Excellent question — and you're thinking along the right lines.</p>
 <hr>
-<h2>✅ If Portal Access Is Locked Down — Is Drift Still a Problem?</h2>
+<h2>If Portal Access Is Locked Down — Is Drift Still a Problem?</h2>
 <p><strong>Answer:</strong><br>
 👉 <strong>Drift can still happen</strong>, even if direct access to the Azure Portal (UI) is restricted.</p>
 <p>Locking down portal access is a strong <strong>first step</strong>, but <strong>not a complete solution</strong> to prevent drift.</p>
