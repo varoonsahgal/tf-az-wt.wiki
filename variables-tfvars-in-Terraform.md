@@ -20,6 +20,7 @@ Be sure to use unique names for everything!</p>
 <h3>🔧 <code inline="">main.tf</code> (Think of this like your "function definition")</h3>
 <pre><code class="language-hcl">provider "azurerm" {
   features {}
+  subscription_id = "d52a6d4f-8a6b-4e23-a011-dbb0c8d7eddc"
 }
 
 resource "azurerm_resource_group" "main" {
