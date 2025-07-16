@@ -1,4 +1,4 @@
-<html><head></head><body><p>Excellent question — and you're thinking along the right lines.</p>
+<html><head></head><body>
 <hr>
 <h2>If Portal Access Is Locked Down — Is Drift Still a Problem?</h2>
 <p><strong>Answer:</strong><br>
