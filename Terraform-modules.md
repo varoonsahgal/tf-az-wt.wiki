@@ -60,7 +60,7 @@ variable "location" {
 <p>In your root-level <code>main.tf</code>, you will <strong>use</strong> the module by pointing to the folder where it was defined and supplying the necessary input variables:</p>
 <pre><code class="language-hcl">provider "azurerm" {
   features {}
-  subscription_id = "d52a6d4f-8a6b-4e23-a011-dbb0c8d7eddc" # 👈 Replace with your own
+  subscription_id = "d52a6d4f-8a6b-4e23-a011-dbb0c8d7eddc" 
 }
 
 module "my_rg" {
