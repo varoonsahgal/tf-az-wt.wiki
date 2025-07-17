@@ -65,6 +65,10 @@ Purely for **organization and clarity** — especially when:
 🧠 It's a **best practice**, but **not a rule**.
 
 ---
+---
+---
+
+# Everything is a module
 
 <html><head></head><body><p>Everything in Terraform is considered a module</strong>, even if you don't explicitly create one.</p>
 <hr>
