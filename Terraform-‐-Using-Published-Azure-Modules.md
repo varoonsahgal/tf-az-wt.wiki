@@ -34,11 +34,6 @@
 ✅ Avoid reinventing common Azure infrastructure patterns</p>
 <p>⚠️ Just make sure to understand what's inside — they can be complex or overkill for small labs.</p>
 
-### ✅ Naming Tip
-
-> Use unique names for everything!
-> Example: `vnet-avm-vs-20250717` to avoid clashes in shared environments.
-
 <hr>
 <h3>🗂 Folder Structure</h3>
 <pre><code>avm-vnet-lab/
