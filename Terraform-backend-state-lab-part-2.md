@@ -96,4 +96,7 @@ F | Reinitialized Terraform to connect to Azure Blob for state
 
 
 <hr>
+
+Read this for more info on organizing state for multiple customers: https://github.com/varoonsahgal/tf-az-wt/wiki/How-to-organize-state-for-different-customers%3F
+
 </body></html>
