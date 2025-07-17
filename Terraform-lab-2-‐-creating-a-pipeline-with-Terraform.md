@@ -40,6 +40,8 @@ steps:
 
 ```
 
+Go ahead and click on the Save and Run button.
+
 On first run of your TF pipeline you may need to grant permission - go ahead and do so:
 
 <img width="907" alt="Screenshot 2025-07-10 at 12 45 18 AM" src="https://github.com/user-attachments/assets/cd5b6ba2-8cca-4c54-adef-12644b877589" />
