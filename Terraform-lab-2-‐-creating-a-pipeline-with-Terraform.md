@@ -167,10 +167,11 @@ You can use **container-level RBAC** or **private access policies** to tightly c
 
 
 **
-
+<! --
 Try and see if you can get it to work with a remote backend.  If not, it's OK!  Not super important as long as you understand the concept.
 
 What you can do for now is just copy over the contents of the terraform.tfstate file that you have locally into your Github repository at the same level as main.tf file.  So, create a new file in Github with the name terraform.tfstate with the same exact contents.  Although keep in mind this is NOT an acceptable solution for a project with many collaborators.
+-->
 
 
 Your pipeline will run again and this time it should succeed although it will not create any new resources:
