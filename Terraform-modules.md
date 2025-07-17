@@ -153,4 +153,22 @@ Read here for more details on modules in TF: https://github.com/varoonsahgal/tf-
 
 and also here for how modules are organized: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-module-organization
 
+Varoon's main.tf file here:
+
+<code>
+provider "azurerm" {
+  features {}
+  subscription_id = "d52a6d4f-8a6b-4e23-a011-dbb0c8d7eddc" 
+}
+
+module "my_rg" {
+source   = "git::https://github.com/varoonsahgal/azure-resource-group-module.git"
+name     = var.unique_rg_name
+location = var.location
+}
+
+
+</code>
+
+
 </body></html>
