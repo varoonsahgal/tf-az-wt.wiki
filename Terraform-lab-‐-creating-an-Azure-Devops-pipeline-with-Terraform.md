@@ -1,6 +1,6 @@
 Lets setup a pipeline with our Terraform code.
 
-Go ahead and upload your terraform from lab 1 to a repository.
+Let's upload some simple terraform code to a Github repository.
 
 Then, you will need to install the TF extension for Azure Devops here:
 
