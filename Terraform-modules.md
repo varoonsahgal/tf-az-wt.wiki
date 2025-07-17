@@ -151,4 +151,6 @@ terraform apply
 
 Read here for more details on modules in TF: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-modules-%E2%80%90-more-details
 
+and also here for how modules are organized: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-module-organization
+
 </body></html>
