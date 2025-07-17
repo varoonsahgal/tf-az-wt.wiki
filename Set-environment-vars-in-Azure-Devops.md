@@ -18,9 +18,30 @@ Initializing the backend...
 
 <img width="1478" height="484" alt="Screenshot 2025-07-13 at 2 40 32 PM" src="https://github.com/user-attachments/assets/6316dfeb-fdcd-418f-bb12-27e4bbee5760" />
 
+## Create a service principal
 
+In order for TF to talk to our Azure backend, we will need a service principal.  
 
+Go ahead and create one on the CLI like so and change the `name` and add the subscription to the field below as well.  Take note of the output and save it:
 
+```
+az ad sp create-for-rbac \
+  --name my-tf-sp \
+  --role Contributor \
+  --scopes /subscriptions/<SUB_ID> \
+  --sdk-auth
+
+Output contains:
+{
+"clientId": "...",
+"clientSecret": "...",
+"subscriptionId": "...",
+"tenantId": "...",
+...
+}
+```
+
+Now we will use those values to let TF auth on its own.
 
 We want to let <strong>Terraform authenticate on its own</strong> in Azure DevOps using <code inline="">ARM_CLIENT_ID</code>, <code inline="">ARM_CLIENT_SECRET</code>, etc.</p>
 <p>Here’s how to <strong>safely set those environment variables</strong> in your Azure DevOps pipeline.</p>
@@ -35,7 +56,7 @@ We want to let <strong>Terraform authenticate on its own</strong> in Azure DevOp
 </code></pre>
 <hr>
 <h2>🛠 Step-by-Step: Set Secrets in Azure DevOps</h2>
-<h3>🔐 Option 1: Set as Pipeline Variables (UI)</h3>
+<h3>🔐  Set as Pipeline Variables (UI)</h3>
 <ol>
 <li>
 <p>Go to your Azure DevOps project</p>
