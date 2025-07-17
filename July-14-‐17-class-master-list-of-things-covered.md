@@ -7,3 +7,9 @@ TF Race Condition showing parallelism of Terraform: https://github.com/varoonsah
 TF import lab: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-import-lab-%E2%80%90-Azure-Resource-Group
 
 Devops build lab: https://github.com/varoonsahgal/tf-az-wt/wiki/Creating-a-build-pipeline
+
+TF TFVars and variables lab: https://github.com/varoonsahgal/tf-az-wt/wiki/variables-tfvars-in-Terraform
+
+Drift and Refresh in Terraform: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-Refresh-and-Drift-Detection
+
+Release pipeline (CD) lab: https://github.com/varoonsahgal/tf-az-wt/wiki/Create-release-pipeline 
