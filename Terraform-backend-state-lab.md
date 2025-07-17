@@ -145,3 +145,5 @@ backend block | Defined in backend.tf and not interpolated
 State file | Stored in Azure Blob container securely
 terraform init | Reinitializes with new backend config
 
+Move on to part 2 once you finish this lab: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-backend-state-lab-part-2
+
