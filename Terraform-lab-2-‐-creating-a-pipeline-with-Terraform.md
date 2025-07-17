@@ -7,7 +7,7 @@ Then, you will need to install the TF extension for Azure Devops here:
 https://marketplace.visualstudio.com/items?itemName=ms-devlabs.custom-terraform-tasks
 
 
-Then, in Azure Devops, Create a new non-release pipeline -> Github -> your repo that you created earlier.
+Then, in Azure Devops, Create a new non-release pipeline -> Github -> your repo that you created earlier.  Then, when it shows you options, select `Starter pipeline`.
 
 You need to update the default azure-pipeline YML file to something like this - modify the service connection to yours (which allows DevOps to talk to Azure resources):
 
