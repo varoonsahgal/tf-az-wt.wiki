@@ -165,13 +165,28 @@ You can use **container-level RBAC** or **private access policies** to tightly c
 
 
 
+## Add a backend block
 
-**
+In your main.tf or in a backend.tf file, add a block here that matches up with the storage account you just created - change the parameters to match yours:
+
+```
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "my-rg-vsahgal"
+    storage_account_name = "mytfstateacctvsahgal"
+    container_name       = "tfstate"
+    key                  = "terraform.tfstate"
+  }
+}
+
+```
 
 
-You will get an error at some point saying `│ Error: Error building ARM Config: Authenticating using the Azure CLI is only supported as a User (not a Service Principal).` - to fix that go here: 
+When it runs `terraform apply` you will get an error  saying `│ Error: Error building ARM Config: Authenticating using the Azure CLI is only supported as a User (not a Service Principal).` - to fix that read here: 
 
 https://github.com/varoonsahgal/tf-az-wt/wiki/Set-environment-vars-in-Azure-Devops
+
+
 
 
 
