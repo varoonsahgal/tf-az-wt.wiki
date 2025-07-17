@@ -48,7 +48,7 @@ On first run of your TF pipeline you may need to grant permission - go ahead and
 
 
 
-You might get this error since you already ran your Terraform:
+You might get this error since you already ran your Terraform in part 1 separately.  So, the resources already exist:
 
 │ Error: A resource with the ID "/subscriptions/d52a6d4f-8a6b-4e23-a011-dbb0c8d7eddc/resourceGroups/myTFResourceGroup" already exists - to be managed via Terraform this resource needs to be imported into the State. Please see the resource documentation for "azurerm_resource_group" for more information.
 
