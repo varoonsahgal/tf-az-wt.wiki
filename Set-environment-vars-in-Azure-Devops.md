@@ -71,7 +71,7 @@ We want to let <strong>Terraform authenticate on its own</strong> in Azure DevOp
 <p>Click <strong>+ Add</strong></p>
 </li>
 <li>
-<p>Add the following <strong>secret variables</strong>:</p>
+<p>Add the following <strong> variables</strong> - no need to keep them secret for now, just check `let users override`:</p>
 </li>
 </ol>
 
