@@ -1,276 +1,229 @@
-<html><head></head><body><p>Here’s an <strong>add-on lab exercise</strong> that teaches you how to use a <strong>published Azure module from the Terraform Registry</strong>, including:</p>
-<ul>
-<li>
-<p>✅ Step-by-step instructions</p>
-</li>
-<li>
-<p>🧠 Why teams use prebuilt modules instead of writing their own</p>
-</li>
-<li>
-<p>⚠️ Key reminders on when this is a good or bad idea</p>
-</li>
-</ul>
+<html><head></head><body>
+<p>Here’s a <strong> Terraform lab</strong> that shows how to deploy an Azure Virtual Network using the <strong>Azure Verified Module (AVM)</strong> for Virtual Network: <code>Azure/avm-res-network-virtualnetwork/azurerm</code>.</p>
+
 <hr>
-<h3>🧪 <strong>Bonus Lab: Using a Public Azure VNet Module from Terraform Registry</strong></h3>
-<h4>🎯 <strong>Objective</strong></h4>
+<h2>🧪 Lab: Use the Azure Verified Module (AVM) for Virtual Network</h2>
+
+<h3>🎯 Objective</h3>
+<p>Learn how to:</p>
 <ul>
-<li>
-<p>Learn how to use a published module from the Terraform Registry</p>
-</li>
-<li>
-<p>Understand trade-offs between using <strong>official/prebuilt modules</strong> vs. <strong>custom-built ones</strong></p>
-</li>
+  <li>Consume a <strong>published AVM module</strong> from the Terraform Registry</li>
+  <li>Provide required and optional inputs (address space, subnets, RG, region)</li>
+  <li>Compare “use a published module” vs. “build your own”</li>
 </ul>
-<hr>
-<h3>📚 <strong>Background: Why Use Published Modules?</strong></h3>
-<p>Instead of building every module from scratch, Terraform lets you pull <strong>well-tested, documented modules</strong> from the <a href="https://registry.terraform.io/">Terraform Registry</a>. These modules are:</p>
-<ul>
-<li>
-<p>✅ Faster to implement</p>
-</li>
-<li>
-<p>✅ Often maintained by experts (e.g., Microsoft, community, or HashiCorp)</p>
-</li>
-<li>
-<p>✅ Include examples and default best practices</p>
-</li>
-</ul>
-<p>You may use them to:</p>
-<ul>
-<li>
-<p>Save time</p>
-</li>
-<li>
-<p>Promote consistency across projects</p>
-</li>
-<li>
-<p>Avoid re-inventing the wheel</p>
-</li>
-</ul>
-<p>However, be cautious of:</p>
-<ul>
-<li>
-<p>✋ Vendor lock-in or complexity</p>
-</li>
-<li>
-<p>🧪 Overhead for unused features</p>
-</li>
-<li>
-<p>🔐 Auditing the code before production use</p>
-</li>
-</ul>
+
+<p><strong>💡 Why Use an AVM Module?</strong><br>
+Azure Verified Modules are Microsoft-supported, standards-based building blocks that bundle best-practice configurations (e.g., subnets, peering hooks, diagnostic settings, optional DDoS, locks, role assignments) so you don’t have to reinvent common patterns. They’re designed for reuse, consistency, and accelerated solution development across teams and environments.</p>
+
 <hr>
 <h3>🗂 Folder Structure</h3>
-<pre><code>vnet-module-lab/
+<pre><code>avm-vnet-lab/
 ├── main.tf
 ├── variables.tf
 ├── terraform.tfvars
+└── (optional) versions.auto.tfvars
 </code></pre>
+
+<p><em>Note:</em> Unlike our earlier example, we are pulling the module remotely from the Terraform Registry, so we do <strong>not</strong> create a local <code>modules/</code> folder for the VNet.</p>
+
 <hr>
 <h3>🔧 Step-by-Step Instructions</h3>
-<h4>1. Create <code inline="">main.tf</code></h4>
+
+<h4>0. Prereq: Create (or reference) a Resource Group</h4>
+<p>You can create the resource group in this same configuration or re-use one from a prior lab. For simplicity, we’ll create it inline.</p>
+<pre><code class="language-hcl">resource "azurerm_resource_group" "rg" {
+  name     = var.resource_group_name
+  location = var.location
+}
+</code></pre>
+
+<hr>
+<h4>1. Create <code>main.tf</code></h4>
+<p>This root module configures providers and calls the AVM Virtual Network module from the Terraform Registry.</p>
 <pre><code class="language-hcl">terraform {
+  required_version = ">= 1.9.0"
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~&gt; 3.0"
+      version = "~> 4.0"     # Check registry for compatible versions
+    }
+    azapi = {
+      source  = "azure/azapi"
+      version = "~> 2.0"
+    }
+    modtm = {
+      source  = "Azure/modtm"
+      version = "~> 0.3"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.5"
     }
   }
-
-  required_version = "&gt;= 1.4"
 }
 
 provider "azurerm" {
   features {}
-  subscription_id = "your-subscription-id"  # 👈 Replace
+  subscription_id = var.subscription_id  # 👈 Replace or set via TF_VAR_subscription_id
 }
 
+# -------------------------------------------------------------------
+# Call the AVM Virtual Network module from the Terraform Registry
+# -------------------------------------------------------------------
 module "vnet" {
-  source  = "Azure/vnet/azurerm"
-  version = "3.5.0"  # You can check for latest on the Registry
+  source  = "Azure/avm-res-network-virtualnetwork/azurerm"
+  version = "3.0.0"  # 👈 Check registry for latest; pin for repeatable builds
 
-  resource_group_name = var.resource_group_name
-  address_space       = ["10.0.0.0/16"]
+  # Required (or commonly used) inputs:
+  name                = var.vnet_name
   location            = var.location
-  subnet_prefixes     = ["10.0.1.0/24"]
-  subnet_names        = ["subnet1"]
+  resource_group_name = azurerm_resource_group.rg.name
+  address_space       = [var.vnet_cidr]
+
+  # Minimal example: create one subnet
+  subnets = {
+    "subnet1" = {
+      name             = "subnet1"
+      address_prefixes = [var.subnet1_cidr]
+    }
+  }
 }
 </code></pre>
-<h4>2. Create <code inline="">variables.tf</code></h4>
-<pre><code class="language-hcl">variable "resource_group_name" {
+
+<hr>
+<h4>2. Create <code>variables.tf</code></h4>
+<pre><code class="language-hcl">variable "subscription_id" {
+  description = "Azure subscription ID"
   type        = string
-  description = "Name of the resource group where the VNet will be deployed"
+}
+
+variable "resource_group_name" {
+  description = "Name of the resource group (must be unique per student)"
+  type        = string
 }
 
 variable "location" {
+  description = "Azure region to deploy into"
   type        = string
   default     = "eastus"
-  description = "Azure region"
+}
+
+variable "vnet_name" {
+  description = "Virtual Network name (use initials to keep unique)"
+  type        = string
+}
+
+variable "vnet_cidr" {
+  description = "CIDR for the VNet address space (e.g., 10.20.0.0/16)"
+  type        = string
+}
+
+variable "subnet1_cidr" {
+  description = "CIDR for the first subnet (e.g., 10.20.1.0/24)"
+  type        = string
 }
 </code></pre>
-<h4>3. Create <code inline="">terraform.tfvars</code></h4>
-<pre><code class="language-hcl">resource_group_name = "my-vnet-lab-rg"  # 👈 Use a unique name!
+
+<hr>
+<h4>3. Create <code>terraform.tfvars</code></h4>
+<p>Each student must customize these values to keep deployments isolated.</p>
+<pre><code class="language-hcl">subscription_id      = "00000000-0000-0000-0000-000000000000"  # 👈 YOUR subscription
+resource_group_name  = "rg-vnet-avm-varoon"  # 👈 Make unique!
+vnet_name            = "vnet-avm-varoon"
+vnet_cidr            = "10.50.0.0/16"
+subnet1_cidr         = "10.50.1.0/24"
 </code></pre>
+
 <hr>
 <h3>🚀 Run the Lab</h3>
 <pre><code class="language-bash">terraform init
 terraform plan
-terraform apply
+terraform apply -auto-approve
 </code></pre>
-<hr>
-<h3>✅ Reminder</h3>
-<blockquote>
-<p>⚠️ You must create the resource group <strong>before running this module</strong>, or you’ll get an error. You can do it manually, or use a module like the one from the earlier lab.</p>
-</blockquote>
-<hr>
-<h3>🧠 Takeaways</h3>
 
-Option | Pros | Cons
--- | -- | --
-Build your own module | Full control, minimal dependencies | Time-consuming, must maintain it yourself
-Use registry module | Faster, often community-tested, saves effort | Might include extra config, less flexible sometimes
-
+<p><strong>After apply:</strong> Confirm the VNet + subnet in the Azure Portal under your resource group.</p>
 
 <hr>
-<h3>📦 Terraform Registry Reference</h3>
-<p>You can browse published modules here:<br>
-👉 <a href="https://registry.terraform.io/modules/Azure/vnet/azurerm/latest">https://registry.terraform.io/modules/Azure/vnet/azurerm/latest</a></p>
-<hr>
-<p>Let me know if you'd like to pair this with a lab where students <strong>compare a public module to their own implementation</strong>, or <strong>extend this module by wrapping it</strong> in a custom module.</p></body></html>Here’s an **add-on lab exercise** that teaches students how to use a **published Azure module from the Terraform Registry**, including:
+<h3>⚙️ Optional Advanced Configurations</h3>
+<p>Uncomment and extend the module block to explore richer features the AVM VNet module exposes:</p>
+<ul>
+  <li><strong>Multiple subnets</strong> (maps of objects)</li>
+  <li><strong>VNet peerings</strong> (connect environments)</li>
+  <li><strong>DDoS protection plan association</strong></li>
+  <li><strong>Diagnostic settings</strong> to Log Analytics</li>
+  <li><strong>Locks</strong> and <strong>role assignments</strong> for governance</li>
+</ul>
 
-* ✅ Step-by-step instructions
-* 🧠 Why teams use prebuilt modules instead of writing their own
-* ⚠️ Key reminders on when this is a good or bad idea
-
----
-
-### 🧪 **Bonus Lab: Using a Public Azure VNet Module from Terraform Registry**
-
-#### 🎯 **Objective**
-
-* Learn how to use a published module from the Terraform Registry
-* Understand trade-offs between using **official/prebuilt modules** vs. **custom-built ones**
-
----
-
-### 📚 **Background: Why Use Published Modules?**
-
-Instead of building every module from scratch, Terraform lets you pull **well-tested, documented modules** from the [[Terraform Registry](https://registry.terraform.io/)](https://registry.terraform.io/). These modules are:
-
-* ✅ Faster to implement
-* ✅ Often maintained by experts (e.g., Microsoft, community, or HashiCorp)
-* ✅ Include examples and default best practices
-
-You may use them to:
-
-* Save time
-* Promote consistency across projects
-* Avoid re-inventing the wheel
-
-However, be cautious of:
-
-* ✋ Vendor lock-in or complexity
-* 🧪 Overhead for unused features
-* 🔐 Auditing the code before production use
-
----
-
-### 🗂 Folder Structure
-
-```
-vnet-module-lab/
-├── main.tf
-├── variables.tf
-├── terraform.tfvars
-```
-
----
-
-### 🔧 Step-by-Step Instructions
-
-#### 1. Create `main.tf`
-
-```hcl
-terraform {
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 3.0"
+<p>Example snippet (add inside <code>module "vnet"</code>):</p>
+<pre><code class="language-hcl">  # Add a 2nd subnet
+  subnets = {
+    "subnet1" = {
+      name             = "subnet1"
+      address_prefixes = [var.subnet1_cidr]
+    }
+    "app" = {
+      name             = "app"
+      address_prefixes = ["10.50.2.0/24"]
+      network_security_group_resource_id = null # or ID
     }
   }
 
-  required_version = ">= 1.4"
-}
+  # (Optional) Associate a DDoS Protection Plan
+  # ddos_protection_plan = {
+  #   id     = "/subscriptions/.../resourceGroups/.../providers/Microsoft.Network/ddosProtectionPlans/myPlan"
+  #   enable = true
+  # }
 
-provider "azurerm" {
-  features {}
-  subscription_id = "your-subscription-id"  # 👈 Replace
-}
+  # (Optional) Send diagnostics to Log Analytics
+  # diagnostic_settings = {
+  #   default = {
+  #     workspace_resource_id = "/subscriptions/.../resourceGroups/.../providers/Microsoft.OperationalInsights/workspaces/myLaw"
+  #     log_groups            = ["allLogs"]
+  #     metric_categories     = ["AllMetrics"]
+  #   }
+  # }
+</code></pre>
 
-module "vnet" {
-  source  = "Azure/vnet/azurerm"
-  version = "3.5.0"  # You can check for latest on the Registry
+<hr>
+<h3>📊 Compare: Build Your Own vs Use AVM</h3>
+<table>
+  <tr><th>Approach</th><th>Pros</th><th>Trade-offs</th></tr>
+  <tr>
+    <td>Roll Your Own Module</td>
+    <td>Full control; minimal surface area; tailored to training/demo</td>
+    <td>You must maintain; handle breaking provider changes; add features manually</td>
+  </tr>
+  <tr>
+    <td>Use AVM VNet Module</td>
+    <td>Microsoft-backed patterns; rich features (subnets, peering, diagnostics, DDoS, locks); promotes consistency across envs</td>
+    <td>More variables; may expose features you don’t yet need; must track version updates</td>
+  </tr>
+</table>
 
-  resource_group_name = var.resource_group_name
-  address_space       = ["10.0.0.0/16"]
-  location            = var.location
-  subnet_prefixes     = ["10.0.1.0/24"]
-  subnet_names        = ["subnet1"]
-}
-```
+<hr>
+<h3>📦 Version Pinning & Updates</h3>
+<p>Always pin a module version (e.g., <code>version = "3.0.0"</code>) for reproducible training. Update intentionally after reviewing release notes and testing in non-prod.</p>
 
-#### 2. Create `variables.tf`
+<hr>
+<h3>✅ Naming Reminder</h3>
+<blockquote>
+<strong>Use unique names for resource groups and VNets!</strong> Collisions are common in shared labs. Append initials, course code, or date: <code>vnet-avm-vs-20250717</code>.
+</blockquote>
 
-```hcl
-variable "resource_group_name" {
-  type        = string
-  description = "Name of the resource group where the VNet will be deployed"
-}
+<hr>
+<h3>🔍 What to Observe</h3>
+<ul>
+  <li>Check state: run <code>terraform state list</code> to see that many underlying resources are managed through the module.</li>
+  <li>Modify a subnet CIDR and re-apply — see what Terraform proposes.</li>
+  <li>Pin vs. upgrade the module version and compare plans.</li>
+</ul>
 
-variable "location" {
-  type        = string
-  default     = "eastus"
-  description = "Azure region"
-}
-```
+<hr>
+<h3>📚 Further Exploration</h3>
+<ul>
+  <li>Review the module’s README and examples in the Registry.</li>
+  <li>Inspect its GitHub repo to see how submodules (<code>subnet</code>, <code>peering</code>) can be consumed independently.</li>
+  <li>Browse the Azure Verified Modules docs to understand AVM standards, classifications, and governance benefits.</li>
+</ul>
 
-#### 3. Create `terraform.tfvars`
-
-```hcl
-resource_group_name = "my-vnet-lab-rg"  # 👈 Use a unique name!
-```
-
----
-
-### 🚀 Run the Lab
-
-```bash
-terraform init
-terraform plan
-terraform apply
-```
-
----
-
-### ✅ Reminder
-
-> ⚠️ You must create the resource group **before running this module**, or you’ll get an error. You can do it manually, or use a module like the one from the earlier lab.
-
----
-
-### 🧠 Takeaways
-
-| Option                    | Pros                                         | Cons                                                |
-| ------------------------- | -------------------------------------------- | --------------------------------------------------- |
-| **Build your own module** | Full control, minimal dependencies           | Time-consuming, must maintain it yourself           |
-| **Use registry module**   | Faster, often community-tested, saves effort | Might include extra config, less flexible sometimes |
-
----
-
-### 📦 Terraform Registry Reference
-
-You can browse published modules here:
-👉 [https://registry.terraform.io/modules/Azure/vnet/azurerm/latest](https://registry.terraform.io/modules/Azure/vnet/azurerm/latest)
-
----
-
+</body></html>
