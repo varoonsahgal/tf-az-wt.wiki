@@ -107,7 +107,7 @@ terraform apply
 <p><strong>Optional:</strong> After apply, check the Azure Portal and verify your resource group was created successfully.</p>
 
 <hr>
-<h3>📦 Sharing & Reusing Modules via GitHub (Bonus)</h3>
+<h3>📦 Sharing & Reusing Modules via GitHub</h3>
 <p>You can publish this module to GitHub so your team or organization can reuse it:</p>
 <ol>
 <li>Create a new GitHub repo (e.g., <code>azure-resource-group-module</code>).</li>
@@ -148,5 +148,7 @@ terraform apply
 <li>In production, modules are often versioned and maintained like libraries — think <code>v1.0.0</code>, <code>v2.1.3</code>, etc.</li>
 <li>Always include a <code>README.md</code> with usage instructions and examples when sharing a module.</li>
 </ul>
+
+Read here for more details on modules in TF: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-modules-%E2%80%90-more-details
 
 </body></html>
