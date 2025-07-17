@@ -13,3 +13,14 @@ TF TFVars and variables lab: https://github.com/varoonsahgal/tf-az-wt/wiki/varia
 Drift and Refresh in Terraform: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-Refresh-and-Drift-Detection
 
 Release pipeline (CD) lab: https://github.com/varoonsahgal/tf-az-wt/wiki/Create-release-pipeline 
+
+modules: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-modules
+
+state backend (deliberately the wrong way to do it): https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-backend-state-lab
+
+state backend pt 2 (right way): https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-backend-state-lab-part-2
+
+Azure DevOps pipeline with Terraform: https://github.com/varoonsahgal/tf-az-wt/wiki/Terraform-lab-%E2%80%90-creating-an-Azure-Devops-pipeline-with-Terraform
+
+
+
